@@ -1210,6 +1210,7 @@
 
         const availableTags = [
             { id: 'bonus_star', label: 'Bonus Star ⭐', color: '#fbbf24' },
+            { id: 'thumbs_up', label: 'Task completed 👍', color: '#16a34a' },
             { id: 'hw_done', label: 'HW Well Done', color: '#eab308' },
             { id: 'late', label: 'Late', color: '#f97316' },
             { id: 'device_forgotten', label: 'Device forgotten', color: '#64748b' },
@@ -1234,7 +1235,7 @@
                     const s = lesson.students.find(stu => stu.name === studentName);
                     if (s && s.tags) {
                         const isAbsent = s.tags.includes('absent');
-                        const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+                        const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
                         
                         if (!isAbsent && !hasNegative) stars++;
                         stars += s.tags.filter(t => t === 'hw_done').length;
@@ -1251,7 +1252,12 @@
                     }
                 }
             });
-            return { stars, streak, trophies };
+            const thumbs = chronologicalHistory.reduce((total, lesson) => {
+                if (lesson.className !== className) return total;
+                const student = (lesson.students || []).find(s => s.name === studentName);
+                return total + (student?.tags || []).filter(t => t === 'thumbs_up').length;
+            }, 0);
+            return { stars, streak, trophies, thumbs };
         }
 
         function countNegativeLessons(history, className, studentName) {
@@ -1260,7 +1266,7 @@
                 if (lesson.className === className) {
                     const s = lesson.students.find(stu => stu.name === studentName);
                     if (s && s.tags) {
-                        const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+                        const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
                         if (hasNegative) count++;
                     }
                 }
@@ -1281,7 +1287,7 @@
                     if (!streaks[s.name]) streaks[s.name] = 0;
                     
                     const isAbsent = s.tags.includes('absent');
-                    const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+                    const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
                     
                     let prevStreak = streaks[s.name];
                     if (hasNegative) {
@@ -1302,7 +1308,7 @@
             return milestones;
         }
 
-        function formatStatsText(stars, streak, trophies = 0) {
+        function formatStatsText(stars, streak, trophies = 0, thumbs = 0) {
             let text = '';
             if (stars > 0) text += (stars === 1 ? ' ⭐' : ` ⭐ ${stars}`);
             
@@ -1314,6 +1320,7 @@
             if (trophies > 0) {
                 text += (trophies === 1 ? ' 🏆' : ` 🏆${trophies}`);
             }
+            if (thumbs > 0) text += ` 👍${thumbs}`;
             return text;
         }
 
@@ -1322,7 +1329,7 @@
             let streak = (student.baseStreak || 0);
             let trophies = (student.baseTrophies || 0);
             
-            const hasNegative = student.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+            const hasNegative = student.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
             const isAbsent = !student.checkedIn; 
             
             if (!isAbsent && !hasNegative) stars++;
@@ -1335,7 +1342,7 @@
                 streak++;
                 if (streak % 10 === 0) trophies++;
             }
-            return formatStatsText(stars, streak, trophies);
+            return formatStatsText(stars, streak, trophies, (student.baseThumbs || 0) + student.tags.filter(t => t === 'thumbs_up').length);
         }
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -1625,7 +1632,7 @@
                 if (!student) return;
                 const tags = Array.isArray(student.tags) ? student.tags : [];
                 if (tags.includes('absent')) absentCount++;
-                if (tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star')) negativeLessonsCount++;
+                if (tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up')) negativeLessonsCount++;
                 tags.forEach(id => {
                     if (id === 'absent') return;
                     counts.set(id, (counts.get(id) || 0) + 1);
@@ -1635,7 +1642,7 @@
             });
 
             const remarkItems = [...counts.entries()].sort((a,b) => {
-                const positive = id => (id === 'hw_done' || id === 'bonus_star') ? 1 : 0;
+                const positive = id => (id === 'hw_done' || id === 'bonus_star' || id === 'thumbs_up') ? 1 : 0;
                 return positive(a[0])-positive(b[0]) || b[1]-a[1];
             });
             let remarks = remarkItems.map(([id,n]) => {
@@ -1651,7 +1658,7 @@
 
             const historyItems = records.map(record => {
                 const absent = record.tags.includes('absent');
-                const hasNeg = record.tags.some(t=>t!=='absent' && t!=='hw_done' && t!=='bonus_star');
+                const hasNeg = record.tags.some(t=>t!=='absent' && t!=='hw_done' && t!=='bonus_star' && t!=='thumbs_up');
                 const badges = record.tags.filter(id=>id!=='absent').map(id=>{
                     const def = availableTags.find(tag=>tag.id===id);
                     return `<span class="tag-badge" style="background:${def ? def.color : '#64748b'}">${esc(def ? def.label : id)}</span>`;
@@ -1672,7 +1679,7 @@
                 <div><b>${absentCount}</b><span>Times absent</span></div>
                 <div><b>${[...counts.values()].reduce((a,b)=>a+b,0)}</b><span>Total remarks</span></div>
               </div>
-              <div class="student-summary-label">All recorded remarks (by type)</div>
+              <div class="student-summary-label">All recorded remarks (by type) — 👍 ${counts.get('thumbs_up') || 0} completed tasks</div>
               <div class="student-remarks-grid">${remarks}</div>
               <details class="student-history-details">
                 <summary>📋 View full lesson history (${studentLessons.length} lessons)</summary>
@@ -1709,7 +1716,8 @@
                     tags: [],
                     baseStars: stats.stars,
                     baseStreak: stats.streak,
-                    baseTrophies: stats.trophies
+                    baseTrophies: stats.trophies,
+                    baseThumbs: stats.thumbs
                 };
             });
 
@@ -2311,7 +2319,7 @@
                 if (lesson.className === activeClassName) {
                     lesson.students.forEach(s => {
                         const isAbsent = s.tags.includes('absent');
-                        const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+                        const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
                         if (!isAbsent && !hasNegative) totalStars++;
                         totalStars += s.tags.filter(t => t === 'hw_done').length;
                         totalStars += s.tags.filter(t => t === 'bonus_star').length;
@@ -2321,7 +2329,7 @@
             
             currentStudentsData.forEach(s => {
                 const isAbsent = !s.checkedIn;
-                const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+                const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
                 
                 if (s.checkedIn) {
                     if (!hasNegative) totalStars++;
@@ -2390,7 +2398,7 @@
         function eligibleForTimedStar(student, index) {
             return student.checkedIn && !student.tags.includes('absent') &&
                 !starTimeouts.has(index) &&
-                !student.tags.some(tag => tag !== 'absent' && tag !== 'bonus_star' && tag !== 'hw_done');
+                !student.tags.some(tag => tag !== 'absent' && tag !== 'bonus_star' && tag !== 'thumbs_up' && tag !== 'hw_done');
         }
 
         function updateStarTimerUI() {
@@ -2571,6 +2579,14 @@
             renderMgmtGrid();
         }
 
+        function addQuickThumb(index, event) {
+            if (event) event.stopPropagation();
+            const student = currentStudentsData[index];
+            if (!student) return;
+            student.tags.push('thumbs_up');
+            renderMgmtGrid();
+        }
+
         function addQuickStar(index, event) {
             if(event) event.stopPropagation(); // Voorkomt dat de kaart in/uitklapt
             currentStudentsData[index].tags.push('bonus_star');
@@ -2617,7 +2633,7 @@
                         <button class="tag-toggle-btn ${isActive ? 'active' : ''}"
                                 style="${isActive ? `background-color: ${tagObj.color}; border-color:${tagObj.color};` : ''}"
                                 onclick="event.stopPropagation(); toggleStudentTag(${index}, '${tagObj.id}')">
-                            ${esc(tagObj.label)} ${count > 1 ? `(${count})` : ''}
+                            ${esc(tagObj.label)} ${tagObj.id === 'thumbs_up' ? `(${count})` : (count > 1 ? `(${count})` : '')}
                         </button>
                     `;
                 });
@@ -2630,6 +2646,7 @@
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
                                 <button type="button" class="mgmt-name timeout-name" aria-pressed="${starTimeouts.has(index)}" title="Click to ${starTimeouts.has(index) ? 'remove time-out' : 'give a time-out'}" onclick="toggleStarTimeout(${index}, event)">${esc(student.name)}${getSessionStarAndStreakDisplay(student)}${starTimeouts.has(index) ? ' ⏸' : ''}<span class="timeout-countdown" data-timeout-index="${index}">${starTimeouts.has(index) ? `⏳ ${Math.ceil(starTimeouts.get(index))}s` : ''}</span></button>
                                 <button class="btn btn-warning btn-sm" style="padding: 0.1rem 0.4rem; font-size: 0.9rem; border-radius: 50%;" onclick="addQuickStar(${index}, event)" title="Award an extra star">⭐+</button>
+                                <button class="btn btn-success btn-sm" style="padding: 0.1rem 0.45rem; font-size: 0.9rem;" onclick="addQuickThumb(${index}, event)" title="Award a thumbs-up for a completed task (for example an escape room)">👍+</button>
                             </div>
                             <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); toggleAbsentStatus(${index})">
                                 ${isAbsent ? 'Mark Present' : 'Mark Absent'}
@@ -2867,7 +2884,7 @@
                 .map((s, i) => ({ ...s, originalIndex: i }))
                 .filter(s => {
                     const isAbsent = s.tags.includes('absent');
-                    const hasNeg = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+                    const hasNeg = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
                     return !isAbsent && !hasNeg;
                 });
                 
@@ -2910,7 +2927,7 @@
             const history = getSavedHistory();
 
             const stDataClean = currentStudentsData.map(s => {
-                const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star');
+                const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
                 const isAbsent = !s.checkedIn;
                 
                 if (hasNegative) {
@@ -3001,6 +3018,7 @@
                 s.baseStars = stats.stars;
                 s.baseStreak = stats.streak;
                 s.baseTrophies = stats.trophies;
+                s.baseThumbs = stats.thumbs;
                 
                 if (!s.tags.includes('absent')) s.checkedIn = true;
             });
@@ -3054,7 +3072,7 @@
                         <button class="tag-toggle-btn ${isActive ? 'active' : ''}"
                                 style="${isActive ? `background-color: ${tagObj.color}; border-color:${tagObj.color};` : ''}"
                                 onclick="event.stopPropagation(); toggleEditStudentTag(${index}, '${tagObj.id}')">
-                            ${esc(tagObj.label)} ${count > 1 ? `(${count})` : ''}
+                            ${esc(tagObj.label)} ${tagObj.id === 'thumbs_up' ? `(${count})` : (count > 1 ? `(${count})` : '')}
                         </button>
                     `;
                 });
@@ -3190,7 +3208,7 @@
                             return `<span style="display: inline-block; background-color: ${bgColor}; color: white; padding: 3px 6px; border-radius: 6px; font-size: 0.75rem; font-weight: bold; margin-left: 4px; box-shadow: 0 1px 3px rgba(0,0,0,0.2);">${esc(label)}</span>`;
                         });
                         const stats = calculateAllTimeStats(fullHistory, lesson.className, s.name);
-                        const allTimeStars = formatStatsText(stats.stars, stats.streak, stats.trophies);
+                        const allTimeStars = formatStatsText(stats.stars, stats.streak, stats.trophies, stats.thumbs);
                         remarksHtml += `<div style="font-size: 0.9rem; margin-top: 0.5rem; padding-bottom: 0.4rem; border-bottom: 1px dashed rgba(255,255,255,0.05);"><strong>${esc(s.name)}${allTimeStars}:</strong> ${tagBadges.join('')}</div>`;
                     }
                 });
@@ -3330,7 +3348,7 @@
                     }
                     
                     const statValues = calculateAllTimeStats(fullHistory, className, studentName);
-                    const allTimeStars = formatStatsText(statValues.stars, statValues.streak, statValues.trophies);
+                    const allTimeStars = formatStatsText(statValues.stars, statValues.streak, statValues.trophies, statValues.thumbs);
 
                     html += `
                         <div class="overview-row">
