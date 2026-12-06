@@ -646,6 +646,77 @@
         .student-history-list {padding:0 12px 12px;display:grid;gap:8px;}
         .student-history-row {background:rgba(255,255,255,.06);border-radius:8px;padding:11px;}
         @media(max-width:700px){.student-summary-metrics {grid-template-columns:repeat(2,minmax(0,1fr));}}
+
+        /* Gedragsscherm: zes ruime tegels per rij, vijf rijen zonder pagina-scroll bij 30 leerlingen. */
+        #mgmt-screen .checkin-container-wrapper { min-height:0; overflow:hidden; }
+        #mgmt-screen .checkin-header-bar {padding:.45rem .8rem;margin-bottom:.3rem;flex-shrink:0;gap:.15rem;}
+        #mgmt-screen #mgmt-grid-container {
+            display:grid;
+            grid-template-columns:repeat(6,minmax(0,1fr));
+            grid-template-rows:repeat(5,minmax(0,1fr));
+            grid-auto-rows:minmax(115px,1fr);
+            gap:clamp(5px,.6vw,11px);
+            min-height:0;
+            flex:1 1 0;
+            overflow-y:auto;
+            padding:4px 3px;
+            align-content:stretch;
+        }
+        #mgmt-screen .student-mgmt-card {
+            min-height:0; min-width:0; padding:clamp(5px,.5vw,10px);
+            border-radius:11px; position:relative;
+            overflow-y:auto; overflow-x:hidden;
+            justify-content:flex-start; gap:4px;
+        }
+        #mgmt-screen .mgmt-header {display:flex;flex-direction:column;align-items:stretch;gap:4px;}
+        #mgmt-screen .mgmt-header > div {display:flex;flex-direction:column;align-items:stretch!important;gap:4px!important;}
+        #mgmt-screen .mgmt-name {font-size:clamp(12px,1.05vw,17px);font-weight:800;text-align:center;max-width:100%;overflow-wrap:anywhere;}
+        #mgmt-screen .mgmt-header > button {padding:3px 6px;font-size:clamp(10px,.8vw,13px);}
+        #mgmt-screen .mgmt-reward-controls {display:flex!important;flex-direction:row!important;justify-content:center;align-items:center!important;flex-wrap:wrap;gap:3px!important;}
+        #mgmt-screen .mgmt-reward-controls button {font-size:clamp(10px,.8vw,13px)!important;padding:3px 5px!important;border-radius:7px!important;box-shadow:none;}
+        #mgmt-screen .mgmt-reward-controls button:disabled {opacity:.27;cursor:not-allowed;}
+        #mgmt-screen .badges-container {gap:3px;margin:0!important;}
+        #mgmt-screen .badges-container .tag-badge {font-size:clamp(9px,.68vw,11px);padding:2px 4px;}
+        #mgmt-screen .tags-selector {gap:3px;}
+        #mgmt-screen .tags-selector .tag-toggle-btn {font-size:11px;padding:4px 7px;}
+        #mgmt-screen .teacher-bottom-bar {padding:.4rem .65rem;margin-top:.25rem;gap:5px;}
+        #mgmt-screen .teacher-bottom-bar .btn {padding:.35rem .58rem;font-size:.78rem;}
+        .attendance-pulse {display:flex;justify-content:center;gap:clamp(10px,2vw,24px);align-items:center;
+            margin-top:.3rem;flex-wrap:wrap;font-size:1rem;font-weight:800;}
+        .attendance-pulse .present {color:#6ee7b7;}
+        .attendance-pulse .absent {color:#fca5a5;}
+        .attendance-pulse .total {color:#e2e8f0;}
+        /* Stars: show a huge name and an upbeat English compliment, readable from the back of the classroom. */
+        .star-award-toast {
+            width:min(92vw,1000px); max-width:none; min-height:190px;
+            display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;
+            text-align:center; padding:clamp(18px,3vw,42px);
+            background:radial-gradient(circle at top,#364674 0%,#111827 85%);
+            border:4px solid #fbbf24; border-radius:24px;
+            box-shadow:0 20px 70px #000b,0 0 38px #fbbf2466;
+            animation:star-award-appear 3.8s ease-out forwards;
+        }
+        .star-award-toast .star-award-name {
+            font-size:clamp(42px,6.2vw,100px); font-weight:900;line-height:1.04;
+            color:#fff; overflow-wrap:anywhere; text-shadow:0 4px 18px #000a;
+        }
+        .star-award-toast .star-award-compliment {
+            font-size:clamp(20px,2.4vw,36px);font-weight:800;color:#fde68a;line-height:1.22;
+        }
+        .star-award-toast .star-award-points {font-size:clamp(17px,1.9vw,28px);font-weight:800;color:#86efac;}
+        @media(max-width:1050px) {
+            #mgmt-screen #mgmt-grid-container {grid-template-columns:repeat(6,minmax(0,1fr));}
+            #mgmt-screen .student-mgmt-card {padding:4px;}
+        }
+        @media(max-width:700px) {
+            #mgmt-screen #mgmt-grid-container {grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:minmax(140px,auto);}
+            #mgmt-screen .checkin-container-wrapper {overflow:hidden;}
+            .star-award-toast .star-award-name {font-size:clamp(34px,10vw,64px);}
+        }
+
+
+        #mgmt-screen #mgmt-grid-container.mgmt-has-extra-rows {grid-template-rows:none;grid-auto-rows:minmax(130px,auto);align-content:start;}
+
     </style>
 </head>
 <body>
@@ -826,6 +897,7 @@
                 <div class="checkin-header-bar" style="flex-direction: column; justify-content: center; text-align: center;">
                     <div style="font-size: 0.9rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 1px;">Lesson Registration & Remarks</div>
                     <div style="font-size: 1.4rem; font-weight: 800; color: #38bdf8;" id="mgmt-class-title">Class</div>
+                    <div class="attendance-pulse" id="mgmt-attendance-status" aria-live="polite"><span class="present">✅ Present: 0</span><span class="absent">❌ Absent: 0</span><span class="total">Total: 0</span></div>
                     <div style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.3rem;">Unchecked students are automatically marked absent</div>
                 </div>
                 
@@ -2483,18 +2555,40 @@
             document.getElementById('star-award-toast')?.remove();
         }
 
+        const starCompliments = [
+            'Amazing focus! Keep up the great work!',
+            'Fantastic effort! You are doing brilliantly!',
+            'Keep it up! Your hard work is paying off!',
+            'Excellent work! You are on fire!',
+            'Brilliant concentration! Well done!',
+            'Super job! You are working so hard!',
+            'You are doing great! Keep going!',
+            'Outstanding effort! You earned it!'
+        ];
+        let lastStarCompliment = -1;
         function showStarAwardAnimation(name) {
             clearStarAwardToast();
             const toast = document.createElement('div');
             toast.id = 'star-award-toast';
             toast.className = 'star-award-toast';
-            // textContent voorkomt dat namen als HTML worden verwerkt.
-            toast.textContent = `🌟 Well done, ${name}! +1 ⭐`;
+            const nameLine = document.createElement('div');
+            nameLine.className = 'star-award-name';
+            nameLine.textContent = `🌟 ${name}`;
+            const complimentLine = document.createElement('div');
+            complimentLine.className = 'star-award-compliment';
+            let pick = Math.floor(Math.random() * starCompliments.length);
+            if (pick === lastStarCompliment) pick = (pick + 1) % starCompliments.length;
+            lastStarCompliment = pick;
+            complimentLine.textContent = starCompliments[pick];
+            const points = document.createElement('div');
+            points.className = 'star-award-points';
+            points.textContent = '+1 ⭐';
+            toast.append(nameLine, complimentLine, points);
             document.body.appendChild(toast);
             starAnimationTimeout = setTimeout(() => {
                 toast.remove();
                 starAnimationTimeout = null;
-            }, 2300);
+            }, 3800);
         }
 
         function updateTimeoutLabels() {
@@ -2594,6 +2688,25 @@
             updateClassStarsDisplay();
         }
 
+        function removeQuickReward(index, tagId, event) {
+            if (event) event.stopPropagation();
+            if (tagId !== 'bonus_star' && tagId !== 'thumbs_up') return;
+            const student = currentStudentsData[index];
+            if (!student) return;
+            const position = student.tags.lastIndexOf(tagId);
+            if (position === -1) return;
+            student.tags.splice(position, 1);
+            if (tagId === 'bonus_star') {
+                const won = starTimerWins.get(index) || 0;
+                if (won > 0) {
+                    starTimerWins.set(index, won - 1);
+                    starTimerAwardCount = Math.max(0, starTimerAwardCount - 1);
+                }
+                updateClassStarsDisplay();
+            }
+            renderMgmtGrid();
+        }
+
         function toggleCardExpansion(index) {
             if (expandedCards.has(index)) expandedCards.delete(index);
             else expandedCards.add(index);
@@ -2603,6 +2716,11 @@
         function renderMgmtGrid() {
             const container = document.getElementById('mgmt-grid-container');
             container.innerHTML = '';
+            const presentCount = currentStudentsData.filter(st => !st.tags.includes('absent')).length;
+            const absentCount = currentStudentsData.length - presentCount;
+            const attendance = document.getElementById('mgmt-attendance-status');
+            if (attendance) attendance.innerHTML = `<span class="present">✅ Present: ${presentCount}</span><span class="absent">❌ Absent: ${absentCount}</span><span class="total">Total: ${currentStudentsData.length}</span>`;
+            container.classList.toggle('mgmt-has-extra-rows', currentStudentsData.length > 30);
 
             currentStudentsData.forEach((student, index) => {
                 const isAbsent = student.tags.includes('absent');
@@ -2617,8 +2735,12 @@
                 if (isAbsent) badgesHTML += `<span class="tag-badge absent">Absent</span>`;
                 else badgesHTML += `<span class="tag-badge present">Present</span>`;
 
+                const thumbCount = student.tags.filter(t => t === 'thumbs_up').length;
+                const bonusCount = student.tags.filter(t => t === 'bonus_star').length;
+                if (bonusCount) badgesHTML += `<span class="tag-badge" style="background-color:#b45309">⭐ Bonus ×${bonusCount}</span>`;
+                if (thumbCount) badgesHTML += `<span class="tag-badge" style="background-color:#15803d">👍 ×${thumbCount}</span>`;
                 student.tags.forEach(tagId => {
-                    if (tagId !== 'absent') {
+                    if (tagId !== 'absent' && tagId !== 'bonus_star' && tagId !== 'thumbs_up') {
                         const tagObj = availableTags.find(t => t.id === tagId);
                         if (tagObj) badgesHTML += `<span class="tag-badge" style="background-color: ${tagObj.color};">${esc(tagObj.label)}</span>`;
                     }
@@ -2645,8 +2767,12 @@
                         <div class="mgmt-header" style="margin-bottom: 0.5rem; border-bottom: none; padding-bottom: 0;">
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
                                 <button type="button" class="mgmt-name timeout-name" aria-pressed="${starTimeouts.has(index)}" title="Click to ${starTimeouts.has(index) ? 'remove time-out' : 'give a time-out'}" onclick="toggleStarTimeout(${index}, event)">${esc(student.name)}${getSessionStarAndStreakDisplay(student)}${starTimeouts.has(index) ? ' ⏸' : ''}<span class="timeout-countdown" data-timeout-index="${index}">${starTimeouts.has(index) ? `⏳ ${Math.ceil(starTimeouts.get(index))}s` : ''}</span></button>
-                                <button class="btn btn-warning btn-sm" style="padding: 0.1rem 0.4rem; font-size: 0.9rem; border-radius: 50%;" onclick="addQuickStar(${index}, event)" title="Award an extra star">⭐+</button>
-                                <button class="btn btn-success btn-sm" style="padding: 0.1rem 0.45rem; font-size: 0.9rem;" onclick="addQuickThumb(${index}, event)" title="Award a thumbs-up for a completed task (for example an escape room)">👍+</button>
+                                <div class="mgmt-reward-controls">
+                                    <button type="button" class="btn btn-warning btn-sm" onclick="addQuickStar(${index}, event)" title="Give a bonus star">⭐+</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" ${student.tags.includes('bonus_star') ? '' : 'disabled'} onclick="removeQuickReward(${index}, 'bonus_star', event)" title="Undo one bonus star">⭐−</button>
+                                    <button type="button" class="btn btn-success btn-sm" onclick="addQuickThumb(${index}, event)" title="Give a thumbs-up">👍+</button>
+                                    <button type="button" class="btn btn-secondary btn-sm" ${student.tags.includes('thumbs_up') ? '' : 'disabled'} onclick="removeQuickReward(${index}, 'thumbs_up', event)" title="Undo one thumbs-up">👍−</button>
+                                </div>
                             </div>
                             <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); toggleAbsentStatus(${index})">
                                 ${isAbsent ? 'Mark Present' : 'Mark Absent'}
