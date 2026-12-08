@@ -3911,7 +3911,7 @@ const esc = (str) => {
       overlay.classList.add('active');
       overlay.setAttribute('aria-hidden','false');
       const frame=document.getElementById('quietquest-frame');
-      frame.srcdoc=atob(QUIETQUEST_EMBED_B64);
+      frame.srcdoc=new TextDecoder('utf-8').decode(Uint8Array.from(atob(QUIETQUEST_EMBED_B64), char=>char.charCodeAt(0)));
       document.getElementById('quietquest-close').focus();
     }
     function closeQuietQuestPopup(){
