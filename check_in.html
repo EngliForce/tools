@@ -803,6 +803,80 @@
         .quietquest-topbar .quietquest-close:hover{background:#634d80}
         #quietquest-frame{width:100%;height:100%;flex:1;border:0;background:#101328}
         @media(max-width:600px){.quietquest-overlay{padding:0}.quietquest-window{width:100%;height:100dvh;border-radius:0}.quietquest-topbar{padding:6px 10px}}
+
+/* Breedvullende, onvervormde plattegrond. Alle knoppen behalve Terug verdwijnen. */
+body.map-presenting { overflow:hidden !important; }
+body.map-presenting > header { display:none !important; }
+body.map-presenting > main { padding:0 !important; max-width:none !important; }
+#checkin-screen.map-focus.active,
+#checkin-screen.map-focus:fullscreen {
+    position:fixed !important; inset:0 !important; z-index:8500;
+    width:100vw !important; height:100dvh !important; padding:0 !important; margin:0 !important;
+    overflow:hidden !important; background:#0d1222 !important; display:block !important;
+}
+#checkin-screen.map-focus .checkin-container-wrapper {
+    position:absolute !important; inset:0 !important;
+    width:100% !important; height:100% !important; min-height:0 !important;
+    padding:0 !important; margin:0 !important; display:block !important;
+}
+#checkin-screen.map-focus .checkin-header-bar,
+#checkin-screen.map-focus .teacher-bottom-bar,
+#checkin-screen.map-focus #plan-edit-toolbar,
+#checkin-screen.map-focus .map-enter-focus,
+body.map-presenting .class-stars-container {display:none !important;}
+#checkin-screen.map-focus #checkin-grid-container.free-plan {
+    position:absolute !important; inset:0 !important;
+    width:100% !important; height:100% !important; max-width:none !important; max-height:none !important;
+    min-height:0 !important; aspect-ratio:auto !important;
+    margin:0 !important; padding:0 !important; border:0 !important;
+    border-radius:0 !important; overflow:hidden !important; flex:none !important;
+    background:#10162c;
+}
+#checkin-screen.map-focus .seat-item .seating-name-card {
+    border-width:1px !important; border-radius:5px !important;
+    box-shadow:0 2px 6px #0008 !important;
+    padding:2px 2px !important; gap:1px !important;
+}
+#checkin-screen.map-focus .seat-item .seating-name-card .s-name {
+    font-size:clamp(11px,1.22vw,21px) !important;
+    font-weight:850 !important; line-height:1.04 !important;
+    white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+}
+#checkin-screen.map-focus .seat-item .seating-name-card .s-status {
+    display:flex !important; width:100%; align-items:center; justify-content:center;
+    flex-wrap:wrap; gap:1px 3px; overflow:visible !important;
+    line-height:1.06 !important; height:auto !important;
+}
+#checkin-screen.map-focus .seat-badge {
+    color:#fff; font-size:clamp(9px,.80vw,14px);
+    font-weight:800; white-space:nowrap; line-height:1.05;
+}
+#checkin-screen.map-focus .seat-badge.trophy {color:#fde68a;}
+#map-focus-tools {display:none;position:fixed;right:13px;top:12px;z-index:8600;align-items:center;padding:0;}
+#checkin-screen.map-focus #map-focus-tools {display:flex;}
+#map-focus-tools button {border-radius:11px;padding:9px 14px;background:rgba(15,23,42,.88);color:#fff;border:1px solid #ffffff7c;box-shadow:0 5px 16px #0007;font-size:13px;font-weight:750;cursor:pointer;opacity:.72;}
+#map-focus-tools button:hover,#map-focus-tools button:focus-visible {opacity:1;background:#334155;}
+.map-enter-focus {position:absolute;z-index:20;right:10px;top:10px;display:flex;align-items:center;gap:6px;border:1px solid #e2e8f0b0;border-radius:10px;padding:8px 11px;background:rgba(15,23,42,.9);color:white;box-shadow:0 4px 14px #0007;font-size:13px;font-weight:700;cursor:pointer;}
+.map-enter-focus:hover,.map-enter-focus:focus-visible {background:#075985;}
+@media (max-width:700px){#map-focus-tools{right:7px;top:7px}#map-focus-tools button{padding:7px 9px;font-size:12px}.map-enter-focus{top:5px;right:5px;font-size:11px;padding:6px 8px}}
+/* Docent kiest klassen; de weergave bevat geen leerlingnamen. */
+#trophy-leaderboard {position:fixed;inset:0;z-index:9000;background:rgba(5,9,24,.94);display:none;align-items:center;justify-content:center;padding:18px;}
+#trophy-leaderboard.visible {display:flex;}
+#trophy-leaderboard .board-panel {width:min(1050px,100%);max-height:94dvh;overflow:auto;background:linear-gradient(145deg,#293058,#111a34);border:1px solid #fbbf2466;border-radius:22px;padding:clamp(14px,3vw,30px);box-shadow:0 24px 80px #0009;}
+#trophy-leaderboard .board-head {display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-bottom:12px;}
+#trophy-leaderboard h2 {font-size:clamp(23px,3vw,35px);margin:0;color:#fde68a;}
+#trophy-leaderboard .board-select {display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px;margin:12px 0;}
+#trophy-leaderboard .board-select label {background:#ffffff0b;border:1px solid #ffffff28;border-radius:10px;padding:9px;display:flex;gap:9px;align-items:center;cursor:pointer;}
+#trophy-leaderboard .board-select input {width:17px;height:17px;accent-color:#eab308;}
+#trophy-leaderboard .rank-row {display:grid;grid-template-columns:48px minmax(110px,1fr) minmax(40px,4fr) 82px;align-items:center;gap:12px;margin:10px 0;padding:13px;border-radius:13px;background:#ffffff0b;border:1px solid #ffffff23;}
+#trophy-leaderboard .rank-row .rank {font-size:24px;text-align:center;}
+#trophy-leaderboard .rank-row .class-label {font-size:clamp(15px,2vw,22px);font-weight:800;overflow-wrap:anywhere;}
+#trophy-leaderboard .rank-row .bar {height:21px;border-radius:20px;background:#090e25;overflow:hidden;}
+#trophy-leaderboard .rank-row .bar-fill {height:100%;background:linear-gradient(90deg,#f59e0b,#fde68a);border-radius:20px;}
+#trophy-leaderboard .rank-row .rank-score {font-size:clamp(18px,2.4vw,27px);font-weight:850;color:#fbbf24;text-align:right;}
+#trophy-leaderboard .board-note {font-size:13px;color:#cbd5e1;line-height:1.55;}
+@media(max-width:600px){#trophy-leaderboard .rank-row{grid-template-columns:30px minmax(75px,1fr) minmax(25px,2fr) 62px;gap:6px;padding:8px}}
+
 </style>
 </head>
 <body>
@@ -860,6 +934,7 @@
                         <div class="flex-actions" style="justify-content: space-between; align-items: center;">
                             <span id="student-count-preview" style="font-size: 0.85rem; color: #94a3b8;">0 students</span>
                             <button class="btn btn-secondary btn-sm" onclick="saveClassToStorage()">💾 Save Class</button>
+                            <button class="btn btn-warning btn-sm" onclick="openTrophyLeaderboard()">🏆 Klassenklassement</button>
                         </div>
                     </div>
                 </div>
@@ -963,6 +1038,7 @@
                                     <span class="slider"></span>
                                 </label>
                                 <button class="btn btn-info btn-sm" onclick="createNewSeatingPlan()" title="Generate a new plan using saved class rules and preferred mode">🎲 New Plan</button>
+                                <button class="btn btn-warning btn-sm" onclick="openTrophyLeaderboard()">🏆 Klassenklassement</button>
                                 <button class="btn btn-secondary btn-sm" onclick="togglePlanEditor()" id="edit-plan-btn">✏️ Edit Plan</button>
                             </div>
                         </div>
@@ -981,6 +1057,9 @@
                     <button class="btn btn-secondary btn-sm" onclick="togglePlanEditor()">✓ Done</button>
                 </div>
                 <div id="checkin-grid-container" class="checkin-grid"></div>
+                <div id="map-focus-tools" aria-label="Plattegrond afsluiten">
+                    <button type="button" onclick="closeMapFocus()" title="Terug naar de gewone weergave (Esc)">✕ Normale weergave</button>
+                </div>
                 
                 <div class="teacher-bottom-bar">
                     <div style="font-size: 0.9rem; font-weight: 600; color: #cbd5e1;">Teacher Controls:</div>
@@ -1010,6 +1089,7 @@
                     <div class="flex-actions" style="flex-wrap: wrap;">
                         <button class="btn btn-warning" id="open-star-timer" onclick="openStarTimerModal()">⭐ Star Timer</button>
                         <button class="btn btn-info" type="button" onclick="openQuietQuestPopup()" title="Open de geluidschallenge in een pop-up">🎈 QuietQuest</button>
+                        <button class="btn btn-warning" type="button" onclick="openTrophyLeaderboard()">🏆 Klassenklassement</button>
                         <button class="btn btn-warning" onclick="openStarPicker()">⭐ Random Ster</button>
                         <button class="btn btn-secondary" onclick="createNewSeatingPlan()">🪑 Create Seating Plan</button>
                         <button class="btn btn-info" onclick="openGroupMaker()">🧑‍🤝‍🧑 Group Maker</button>
@@ -1582,6 +1662,101 @@ const esc = (str) => {
             document.getElementById('system-modal').classList.remove('active');
         }
 
+        // Een presentatiemodus voor het bestaande plattegrondscherm; geen gegevensmutatie.
+        function openMapFocus(){
+            if(!isSeatingPlan){isSeatingPlan=true;document.getElementById('seating-toggle').checked=true;renderCheckInGrid();}
+            if(planEditing){planEditing=false;selectedSwapSeat=null;saveSeatingPlan();renderCheckInGrid();}
+            const screen=document.getElementById('checkin-screen');
+            document.body.classList.add('map-presenting');
+            screen.classList.add('map-focus');
+            renderCheckInGrid();
+            // Browser fullscreen is optional. Fixed-position CSS remains functional when denied.
+            if(screen.requestFullscreen && !document.fullscreenElement){
+                try{const p=screen.requestFullscreen({navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{});}catch(e){}
+            }
+        }
+        function closeMapFocus(){
+            document.getElementById('checkin-screen').classList.remove('map-focus');
+            document.body.classList.remove('map-presenting');
+            renderCheckInGrid();
+            if(document.fullscreenElement){
+                try{const p=document.exitFullscreen();if(p&&p.catch)p.catch(()=>{});}catch(e){}
+            }
+        }
+        document.addEventListener('fullscreenchange',()=>{
+            // Escape from native browser fullscreen should also restore the ordinary layout.
+            if(!document.fullscreenElement && document.body.classList.contains('map-presenting')){
+                document.getElementById('checkin-screen').classList.remove('map-focus');
+                document.body.classList.remove('map-presenting');
+                renderCheckInGrid();
+            } else if(document.body.classList.contains('map-presenting')) {
+                renderCheckInGrid();
+            }
+        });
+        window.addEventListener('resize',()=>{if(document.body.classList.contains('map-presenting'))renderCheckInGrid();});
+        const TROPHY_CLASS_STORAGE='checkin_trophy_comparison_classes';
+        let trophySelectionHidden=false;
+        let trophySelectedClasses=null;
+        function getTrophySelection(){
+            if(trophySelectedClasses!==null)return trophySelectedClasses;
+            try{const data=JSON.parse(localStorage.getItem(TROPHY_CLASS_STORAGE)||'null');trophySelectedClasses=Array.isArray(data)?data.filter(s=>typeof s==='string'):Object.keys(getSavedClasses());}
+            catch(e){trophySelectedClasses=Object.keys(getSavedClasses());}
+            return trophySelectedClasses;
+        }
+        function storeTrophySelection(){try{localStorage.setItem(TROPHY_CLASS_STORAGE,JSON.stringify(getTrophySelection()));}catch(e){}}
+        function classTrophyTotals(){
+            const classes=getSavedClasses(),history=getSavedHistory();
+            const totals={};
+            Object.entries(classes).forEach(([name,roster])=>{
+                const names=[...new Set(String(roster||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
+                totals[name]=names.reduce((sum,student)=>sum+calculateAllTimeStats(history,name,student).trophies,0);
+            });
+            return totals;
+        }
+        function openTrophyLeaderboard(){
+            const modal=document.getElementById('trophy-leaderboard');
+            modal.classList.add('visible');modal.setAttribute('aria-hidden','false');
+            renderTrophyLeaderboard();
+        }
+        function closeTrophyLeaderboard(){const m=document.getElementById('trophy-leaderboard');m.classList.remove('visible');m.setAttribute('aria-hidden','true');}
+        function toggleTrophySelection(){trophySelectionHidden=!trophySelectionHidden;renderTrophyLeaderboard();}
+        function selectAllTrophyClasses(enabled){trophySelectedClasses=enabled?Object.keys(getSavedClasses()):[];storeTrophySelection();renderTrophyLeaderboard();}
+        function setTrophyClassChecked(name,checked){
+            const set=new Set(getTrophySelection());if(checked)set.add(name);else set.delete(name);
+            trophySelectedClasses=[...set];storeTrophySelection();renderTrophyLeaderboard();
+        }
+        function renderTrophyLeaderboard(){
+            const classes=Object.keys(getSavedClasses()).sort((a,b)=>a.localeCompare(b,'nl'));
+            const selected=new Set(getTrophySelection());
+            const counter=document.getElementById('trophy-selection-status');
+            if(counter)counter.textContent=`${[...selected].filter(name=>classes.includes(name)).length} van ${classes.length} klassen geselecteerd`;
+            const checks=document.getElementById('trophy-class-checks');checks.innerHTML='';
+            checks.style.display=trophySelectionHidden?'none':'grid';
+            document.getElementById('trophy-hide-select').textContent=trophySelectionHidden?'Toon selectie':'Verberg selectie';
+            for(const name of classes){
+                const label=document.createElement('label');
+                const input=document.createElement('input');input.type='checkbox';input.checked=selected.has(name);
+                input.setAttribute('aria-label','Vergelijk klas '+name);
+                input.addEventListener('change',event=>setTrophyClassChecked(name,event.currentTarget.checked));
+                const span=document.createElement('span');span.textContent=name;
+                label.append(input,span);checks.appendChild(label);
+            }
+            const box=document.getElementById('trophy-rankings');box.innerHTML='';
+            const totals=classTrophyTotals();
+            const rankings=classes.filter(c=>selected.has(c)).map(c=>({name:c,score:totals[c]||0})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'nl'));
+            if(!rankings.length){const p=document.createElement('p');p.className='board-note';p.textContent='Selecteer hierboven minimaal één klas om de tussenstand te bekijken.';box.appendChild(p);return;}
+            const max=Math.max(1,...rankings.map(c=>c.score));
+            rankings.forEach((entry,index)=>{
+                const row=document.createElement('div');row.className='rank-row';
+                const rank=document.createElement('div');rank.className='rank';rank.textContent=['🥇','🥈','🥉'][index]||String(index+1);
+                const name=document.createElement('div');name.className='class-label';name.textContent=entry.name;
+                const bar=document.createElement('div');bar.className='bar';
+                const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=(entry.score/max*100)+'%';bar.appendChild(fill);
+                const score=document.createElement('div');score.className='rank-score';score.textContent='🏆 '+entry.score;
+                row.append(rank,name,bar,score);box.appendChild(row);
+            });
+        }
+        document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('trophy-leaderboard').classList.contains('visible'))closeTrophyLeaderboard();else if(document.getElementById('checkin-screen').classList.contains('map-focus'))closeMapFocus();}});
         function getSavedClasses() {
             return JSON.parse(localStorage.getItem('teacher_classes') || '{}');
         }
@@ -1691,7 +1866,8 @@ const esc = (str) => {
             const data = {
                 classes: getSavedClasses(),
                 history: getSavedHistory(),
-                seatingPlans: getSavedSeatingPlans()
+                seatingPlans: getSavedSeatingPlans(),
+                trophyComparisonClasses: getTrophySelection()
             };
             const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
             const url = URL.createObjectURL(blob);
@@ -1712,6 +1888,7 @@ const esc = (str) => {
                     if (data.classes) localStorage.setItem('teacher_classes', JSON.stringify(data.classes));
                     if (data.history) localStorage.setItem('teacher_lesson_history', JSON.stringify(data.history));
                     if (data.seatingPlans) localStorage.setItem(PLAN_STORAGE, JSON.stringify(data.seatingPlans));
+                    if (Array.isArray(data.trophyComparisonClasses)){trophySelectedClasses=data.trophyComparisonClasses;storeTrophySelection();}
                     refreshClassDropdown();
                     loadSelectedClass();
                     showAlertModal('Success', 'Data imported successfully!');
@@ -1723,6 +1900,7 @@ const esc = (str) => {
         }
 
         function hideAllScreens() {
+            closeMapFocus();
             closeStarTimerModal();
             document.getElementById('settings-screen').classList.remove('active');
             document.getElementById('checkin-screen').classList.remove('active');
@@ -1961,6 +2139,45 @@ const esc = (str) => {
                 }
             }
             return seats;
+        }
+        function getFocusLayout(roomName=getClassroomType()){
+            const board=document.getElementById('checkin-grid-container');
+            const vw=board.clientWidth||window.innerWidth, vh=board.clientHeight||window.innerHeight;
+            const room=TABLETOP_GEOMETRY[roomName]||TABLETOP_GEOMETRY.m13;
+            // "Cover" on landscape screens makes use of all screen width.
+            // Contain on portrait screens keeps all three desk blocks visible.
+            const ratio=vw/vh;
+            const scale=ratio>=1.35 ? Math.max(vw/room.width,vh/room.height) : Math.min(vw/room.width,vh/room.height);
+            const iw=room.width*scale,ih=room.height*scale;
+            const left=(vw-iw)/2;
+            const pairs=room.pairs.flat();
+            const topSeat=Math.min(...pairs.map(p=>p[1]));
+            const bottomSeat=Math.max(...pairs.map(p=>p[1]+p[3]));
+            const proposed=vh/2-((topSeat+bottomSeat)/2)*scale;
+            const top=ih>vh ? Math.max(vh-ih,Math.min(0,proposed)) : (vh-ih)/2;
+            return {scale,left,top,width:iw,height:ih,viewportWidth:vw,viewportHeight:vh};
+        }
+        function getFocusTabletopSeats(roomName=getClassroomType(),mirrored=isMirrorLayoutEnabled()){
+            const room=TABLETOP_GEOMETRY[roomName]||TABLETOP_GEOMETRY.m13;
+            const frame=getFocusLayout(roomName);
+            return getTabletopSeats(roomName,mirrored).map(seat=>{
+                const x=frame.left+seat.left/100*room.width*frame.scale;
+                const y=frame.top+seat.top/100*room.height*frame.scale;
+                const w=seat.width/100*room.width*frame.scale;
+                const h=seat.height/100*room.height*frame.scale;
+                return {x:x+w/2,y:y+h/2,left:x,top:y,width:w,height:h};
+            });
+        }
+        function formatSeatingBadges(student){
+            // Preserve all totals while giving trophies a dedicated visible badge.
+            const text=getSessionStarAndStreakDisplay(student);
+            const patterns=[['🏆','trophy'],['⭐','stars'],['🔥','streak'],['👍','thumbs']];
+            return patterns.map(([symbol,type])=>{
+                const match=text.match(new RegExp(symbol+'\\s*(\\d+)?','u'));
+                if(!match)return '';
+                const amount=match[1]||'1';
+                return `<span class="seat-badge ${type}">${symbol}${amount}</span>`;
+            }).join('') || (student.checkedIn?'✓':'');
         }
         function defaultSeatPositions(count) {
             const anchors=getTabletopSeats(getClassroomType(),false);
@@ -2427,6 +2644,11 @@ const esc = (str) => {
             const neutral=getClassroomType()==='neutral';
             photo.alt=neutral?'Neutraal lokaal met 30 zitplaatsen en docentbureau, zonder muren':'Lokaal M13 met 30 zitplaatsen en docentbureau';
             photo.src=neutral?NEUTRAL_CLASSROOM_PHOTO:M13_CLASSROOM_PHOTO;
+            if(document.body.classList.contains('map-presenting')){
+                const frame=getFocusLayout();
+                Object.assign(photo.style,{inset:'auto',width:frame.width+'px',height:frame.height+'px',
+                    left:frame.left+'px',top:frame.top+'px',objectFit:'fill'});
+            }
             photo.draggable=false;
             container.appendChild(photo);
         }
@@ -2448,12 +2670,17 @@ const esc = (str) => {
             renderClassroomDecor(container);
             document.getElementById('plan-edit-hint').textContent='Drag a student onto another student or an empty desk to swap places.';
             const indexByName=new Map(currentStudentsData.map((student,i)=>[student.name,i]));
-            const renderedSeatPositions=getTabletopSeats(getClassroomType(),isMirrorLayoutEnabled());
+            const presenting=document.body.classList.contains('map-presenting');
+            const renderedSeatPositions=presenting
+                ?getFocusTabletopSeats(getClassroomType(),isMirrorLayoutEnabled())
+                :getTabletopSeats(getClassroomType(),isMirrorLayoutEnabled());
             renderedSeatPositions.forEach((pos,slot)=>{
                 const seat=document.createElement('div');
                 seat.className='seat-item';
-                seat.style.left=pos.x+'%';seat.style.top=pos.y+'%';
-                seat.style.width=pos.width+'%';seat.style.height=pos.height+'%';
+                seat.style.left=presenting?pos.x+'px':pos.x+'%';
+                seat.style.top=presenting?pos.y+'px':pos.y+'%';
+                seat.style.width=presenting?pos.width+'px':pos.width+'%';
+                seat.style.height=presenting?pos.height+'px':pos.height+'%';
                 seat.dataset.slot=slot;
                 seat.title=seatingOrder[slot]||'Lege plek';
                 const name=seatingOrder[slot];
@@ -2461,7 +2688,7 @@ const esc = (str) => {
                     const student=currentStudentsData[indexByName.get(name)];
                     const card=createStudentCard(student,indexByName.get(name));
                     card.classList.add('seating-name-card');
-                    card.innerHTML=`<div class="s-name">${esc(student.name)}</div><div class="s-status">${getSessionStarAndStreakDisplay(student) || (student.checkedIn?'✓':'Tap')}</div>`;
+                    card.innerHTML=`<div class="s-name">${esc(student.name)}</div><div class="s-status">${presenting?formatSeatingBadges(student):(getSessionStarAndStreakDisplay(student)||(student.checkedIn?'✓':'Tap'))}</div>`;
                     card.title=student.name+(student.checkedIn?' — aanwezig':' — nog niet ingecheckt');
                     seat.appendChild(card);
                 }else{
@@ -2470,6 +2697,14 @@ const esc = (str) => {
                 if(planEditing) wireSeatDrag(seat,slot,container);
                 container.appendChild(seat);
             });
+            if(!planEditing){
+                const present=document.createElement('button');
+                present.type='button';present.className='map-enter-focus';
+                present.textContent='⛶ Schermvullend';
+                present.title='Toon alleen de plattegrond, zonder balken en knoppen';
+                present.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();openMapFocus();});
+                container.appendChild(present);
+            }
         }
 
         function wireSeatDrag(element,slot,board){
@@ -3781,7 +4016,8 @@ const esc = (str) => {
             htmlContent += `
                         </tbody>
                     </table>
-                </body>
+                
+</body>
                 </html>
             `;
 
@@ -3893,6 +4129,18 @@ const esc = (str) => {
     </script>
 
     <!-- QuietQuest runs in an isolated frame; the Check-in class stays exactly as it was. -->
+    <div id="trophy-leaderboard" role="dialog" aria-modal="true" aria-label="Trofeeënklassement" aria-hidden="true">
+ <div class="board-panel">
+  <div class="board-head"><div><div style="font-size:12px;letter-spacing:2px;color:#fbbf24;font-weight:800">CHECK-IN · TUSSENSTAND</div><h2>🏆 Trofeeën per klas</h2></div><button class="btn btn-secondary" onclick="closeTrophyLeaderboard()">✕ Sluiten</button></div>
+  <p class="board-note">Vink de klassen aan die je wilt vergelijken. Je keuze wordt automatisch bewaard in deze browser.</p>
+  <div id="trophy-selection-status" class="board-note" role="status" aria-live="polite"></div>
+  <div id="trophy-class-checks" class="board-select"></div>
+  <div style="display:flex;gap:8px;margin:9px 0 16px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="selectAllTrophyClasses(true)">Alle klassen</button><button class="btn btn-secondary btn-sm" onclick="selectAllTrophyClasses(false)">Geen klassen</button><button class="btn btn-info btn-sm" onclick="toggleTrophySelection()" id="trophy-hide-select">Verberg selectie</button></div>
+  <div id="trophy-rankings" aria-live="polite"></div>
+  <p class="board-note" style="margin-top:16px">Trofeeën zijn de optelsom van behaalde trofeeën van alle leerlingen in een klas, berekend uit de opgeslagen lesgeschiedenis. Nog niet opgeslagen lessen tellen niet mee. De stand wordt bijgewerkt zodra je dit scherm opent.</p>
+ </div>
+</div>
+
     <div id="quietquest-overlay" class="quietquest-overlay" role="dialog" aria-modal="true" aria-label="QuietQuest geluidschallenge" aria-hidden="true">
       <div class="quietquest-window">
         <div class="quietquest-topbar"><span>🎈 QuietQuest · EngliForce</span><button type="button" class="quietquest-close" id="quietquest-close" onclick="closeQuietQuestPopup()" aria-label="Sluit QuietQuest">✕ Sluiten</button></div>
