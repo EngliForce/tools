@@ -960,6 +960,21 @@ body.map-presenting .class-stars-container {display:none !important;}
 #trophy-legend .legend-bottom{border-top:1px solid #ffffff25;margin-top:16px;padding-top:12px;font-size:13px;color:#cbd5e1}
 @media(max-width:720px){#trophy-legend .legend-grid{grid-template-columns:repeat(3,minmax(0,1fr))}#trophy-legend .legend-sample{height:66px}}
 @media(max-width:440px){#trophy-legend .legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#trophy-legend .legend-caption{font-size:12px}#trophy-legend-launch{padding:7px 8px;font-size:11px}}
+
+/* Leerlingverplaatsing — onafhankelijk van de plattegrond. */
+.student-transfer-overlay[hidden]{display:none!important}
+.student-transfer-overlay{position:fixed;inset:0;z-index:20000;background:rgba(3,8,22,.86);display:grid;place-items:center;padding:18px;overflow:auto;backdrop-filter:blur(7px)}
+.student-transfer-dialog{width:min(580px,100%);max-height:min(90dvh,820px);overflow:auto;background:linear-gradient(145deg,#222b4d,#161c35);border:1px solid #ffffff50;box-shadow:0 24px 70px #000a;border-radius:20px;padding:clamp(18px,3vw,30px);color:#fff}
+.student-transfer-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.student-transfer-head h2{font-size:clamp(21px,2.5vw,27px);margin:0}
+.student-transfer-close{border:1px solid #ffffff5a;border-radius:10px;background:#ffffff16;color:white;cursor:pointer;padding:7px 12px}
+.student-transfer-dialog p{color:#d5ddf3;line-height:1.55;font-size:14px}
+.student-transfer-fields{display:grid;gap:14px;margin:22px 0}
+.student-transfer-fields label{font-weight:750;font-size:14px;color:#e5e9fb;display:grid;gap:7px}
+.student-transfer-fields select{width:100%;min-height:44px;background:#101b35;color:white;border:1px solid #8e9bb8;border-radius:10px;padding:10px;font-size:15px}
+.student-transfer-note{background:#ffffff10;border-left:3px solid #a7f3d0;padding:12px;border-radius:8px}
+.student-transfer-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px}
+@media (max-width:520px){.student-transfer-actions button{flex:1}}
 </style>
 </head>
 <body>
@@ -1018,6 +1033,7 @@ body.map-presenting .class-stars-container {display:none !important;}
                             <span id="student-count-preview" style="font-size: 0.85rem; color: #94a3b8;">0 students</span>
                             <button class="btn btn-secondary btn-sm" onclick="saveClassToStorage()">💾 Save Class</button>
                             <button class="btn btn-warning btn-sm" onclick="openTrophyLeaderboard()">🏆 Klassenklassement</button>
+                            <button class="btn btn-secondary btn-sm" onclick="openStudentTransfer()">↗ Leerling verplaatsen</button>
                         </div>
                     </div>
                 </div>
@@ -1861,6 +1877,130 @@ const esc = (str) => {
             return JSON.parse(localStorage.getItem('teacher_lesson_history') || '[]');
         }
 
+        // A transfer is a single controlled operation. Its history rows are moved,
+        // never copied in place, to avoid duplicated trophy/streak calculations.
+        function transferRosterNames(text) {
+            return String(text || '').split(/\r?\n/).map(x => x.trim()).filter(Boolean);
+        }
+        function fillTransferSelect(select, values, placeholder, desired) {
+            select.replaceChildren();
+            const first = document.createElement('option');
+            first.value='';first.textContent=placeholder;select.appendChild(first);
+            for(const val of values){const option=document.createElement('option');option.value=val;option.textContent=val;select.appendChild(option);}
+            select.value=values.includes(desired)?desired:'';
+        }
+        function refreshStudentTransferOptions(){
+            const classes=getSavedClasses();
+            const from=document.getElementById('transfer-from').value;
+            const studentSelect=document.getElementById('transfer-student');
+            const destSelect=document.getElementById('transfer-to');
+            const prevStudent=studentSelect.value,prevDest=destSelect.value;
+            fillTransferSelect(studentSelect,from?transferRosterNames(classes[from]):[],'Kies een leerling',prevStudent);
+            fillTransferSelect(destSelect,Object.keys(classes).filter(k=>k!==from),'Kies de nieuwe klas',prevDest);
+        }
+        function openStudentTransfer(){
+            const classes=getSavedClasses(), names=Object.keys(classes);
+            if(names.length<2){showAlertModal('Leerling verplaatsen','Maak eerst minimaal twee klassen aan.');return;}
+            // Avoid losing unsaved changes in the class editor.
+            const selected=document.getElementById('class-select').value;
+            if(selected && document.getElementById('students-input').value!==(classes[selected]||'')){
+                showAlertModal('Niet-opgeslagen wijzigingen','Sla eerst de wijzigingen in de klassenlijst op voordat je een leerling verplaatst.');return;
+            }
+            const from=document.getElementById('transfer-from');
+            fillTransferSelect(from,names,'Kies de huidige klas',selected);
+            refreshStudentTransferOptions();
+            const overlay=document.getElementById('student-transfer-overlay');overlay.hidden=false;
+            document.getElementById('transfer-from').focus();
+        }
+        function closeStudentTransfer(){document.getElementById('student-transfer-overlay').hidden=true;}
+        function confirmStudentTransfer(){
+            const from=document.getElementById('transfer-from').value;
+            const student=document.getElementById('transfer-student').value;
+            const to=document.getElementById('transfer-to').value;
+            const classes=getSavedClasses();
+            const fromNames=transferRosterNames(classes[from]),toNames=transferRosterNames(classes[to]);
+            if(!from||!student||!to||from===to||!Object.hasOwn(classes,from)||!Object.hasOwn(classes,to)||!fromNames.includes(student)){
+                showAlertModal('Controleer de keuze','Kies een bestaande leerling, de huidige klas en een andere doelklas.');return;
+            }
+            if(toNames.includes(student)){
+                showAlertModal('Leerling bestaat al',`'${student}' staat al in klas '${to}'. Verplaatsing is daarom niet uitgevoerd.`);return;
+            }
+            closeStudentTransfer();
+            showConfirmModal('Leerling verplaatsen',
+                `Weet je zeker dat je ${student} van ${from} naar ${to} wilt verplaatsen? De eerdere registraties en bekers gaan mee naar ${to}.`,
+                ()=>performStudentTransfer(from,to,student));
+        }
+        function performStudentTransfer(from,to,student){
+            // Revalidate at the time of confirmation, never on a stale form state.
+            const classes=getSavedClasses();
+            if(!Object.hasOwn(classes,from)||!Object.hasOwn(classes,to))return;
+            const originalFrom=transferRosterNames(classes[from]),originalTo=transferRosterNames(classes[to]);
+            if(!originalFrom.includes(student)||originalTo.includes(student)){
+                showAlertModal('Niet verplaatst','De klassen zijn inmiddels gewijzigd. Open Leerling verplaatsen opnieuw.');return;
+            }
+            const nextClasses={...classes,[from]:originalFrom.filter(n=>n!==student).join('\n'),[to]:[...originalTo,student].join('\n')};
+            const originalHistory=getSavedHistory();
+            const nextHistory=[];
+            let recordsMoved=0;
+            for(const lesson of originalHistory){
+                if(lesson.className!==from||!Array.isArray(lesson.students)){
+                    nextHistory.push(lesson);continue;
+                }
+                const moved=lesson.students.filter(s=>s.name===student);
+                if(!moved.length){nextHistory.push(lesson);continue;}
+                recordsMoved+=moved.length;
+                const remaining=lesson.students.filter(s=>s.name!==student);
+                if(remaining.length)nextHistory.push({...lesson,students:remaining});
+                // A synthetic lesson row retains the original date and tags, yet belongs
+                // to the destination class for all existing statistics/report functions.
+                nextHistory.push({...lesson,id:'transfer-'+String(lesson.id||lesson.timestamp)+'-'+String(recordsMoved),
+                    className:to,students:moved,transferredFromClass:from});
+            }
+            const nextPlans=getSavedSeatingPlans();
+            const source={...(nextPlans[from]||{})};
+            const dest={...(nextPlans[to]||{})};
+            if(Array.isArray(source.order))source.order=source.order.map(n=>n===student?null:n);
+            const sourceRules=source.rules&&typeof source.rules==='object'?{...source.rules}:{};
+            const gender=sourceRules.gender&&typeof sourceRules.gender==='object'?sourceRules.gender[student]:undefined;
+            if(sourceRules.fixed){sourceRules.fixed={...sourceRules.fixed};delete sourceRules.fixed[student];}
+            if(sourceRules.gender){sourceRules.gender={...sourceRules.gender};delete sourceRules.gender[student];}
+            if(Array.isArray(sourceRules.separate))sourceRules.separate=sourceRules.separate.filter(pair=>!pair.includes(student));
+            source.rules=sourceRules;
+            if(gender==='J'||gender==='M'){
+                const destRules=dest.rules&&typeof dest.rules==='object'?{...dest.rules}:{};
+                destRules.gender={...(destRules.gender||{}),[student]:gender};dest.rules=destRules;
+            }
+            // Leave the destination seating order unchanged; when opened, the app places
+            // the new pupil in its first free slot. Do not disturb existing classmates.
+            nextPlans[from]=source;nextPlans[to]=dest;
+            // Snapshot relevant original storage before multi-key writes. Restore on quota errors.
+            const keys=['teacher_classes','teacher_lesson_history',PLAN_STORAGE];
+            const before=keys.map(k=>[k,localStorage.getItem(k)]);
+            try{
+                localStorage.setItem('teacher_classes',JSON.stringify(nextClasses));
+                localStorage.setItem('teacher_lesson_history',JSON.stringify(nextHistory));
+                localStorage.setItem(PLAN_STORAGE,JSON.stringify(nextPlans));
+            }catch(err){
+                for(const [key,value] of before){try{if(value===null)localStorage.removeItem(key);else localStorage.setItem(key,value);}catch{}}
+                showAlertModal('Verplaatsen mislukt','De browser kon de wijziging niet opslaan. Maak een back-up en controleer de opslagruimte.');return;
+            }
+            closeStudentTransfer();
+            // A transfer while the old class is open must not leave the stale pupil on-screen.
+            // Reload the current class session rather than implicitly changing another pupil's tags.
+            if(activeClassName===from||activeClassName===to){
+                currentStudentsData=[];seatingOrder=[];activeClassName='';planEditing=false;
+                hideAllScreens();document.getElementById('settings-screen').classList.add('active');
+            }
+            refreshClassDropdown();
+            document.getElementById('class-select').value=to;
+            loadSelectedClass();
+            showAlertModal('Leerling verplaatst',`${student} staat nu in ${to}. ${recordsMoved} eerdere leerlingregistraties zijn meeverhuisd. De bekers en persoonlijke resultaten blijven behouden.`);
+        }
+        document.addEventListener('keydown',e=>{
+            if(e.key==='Escape'&&!document.getElementById('student-transfer-overlay').hidden){
+                e.stopImmediatePropagation();closeStudentTransfer();
+            }
+        },true);
         function refreshClassDropdown() {
             const classes = getSavedClasses();
             const select = document.getElementById('class-select');
@@ -4184,6 +4324,20 @@ const esc = (str) => {
                         </tbody>
                     </table>
                 
+
+    <div id="student-transfer-overlay" class="student-transfer-overlay" hidden>
+      <section class="student-transfer-dialog" role="dialog" aria-modal="true" aria-labelledby="student-transfer-title">
+        <div class="student-transfer-head"><h2 id="student-transfer-title">↗ Leerling verplaatsen</h2><button type="button" class="student-transfer-close" aria-label="Sluiten" onclick="closeStudentTransfer()">✕</button></div>
+        <p>Verplaats een leerling naar een andere klas, met behoud van de behaalde bekers, sterren, duimpjes en opgeslagen registraties.</p>
+        <div class="student-transfer-fields">
+          <label>Huidige klas<select id="transfer-from" onchange="refreshStudentTransferOptions()"></select></label>
+          <label>Leerling<select id="transfer-student"></select></label>
+          <label>Nieuwe klas<select id="transfer-to"></select></label>
+        </div>
+        <p class="student-transfer-note">De leerling verdwijnt uit de oude klassenlijst. Alle eerdere registraties worden aan de nieuwe klas gekoppeld. De oude zitplaats wordt vrijgemaakt; de nieuwe klas kan de leerling opnieuw indelen.</p>
+        <div class="student-transfer-actions"><button type="button" class="btn btn-secondary" onclick="closeStudentTransfer()">Annuleren</button><button type="button" class="btn btn-primary" onclick="confirmStudentTransfer()">↗ Leerling verplaatsen</button></div>
+      </section>
+    </div>
 </body>
                 </html>
             `;
