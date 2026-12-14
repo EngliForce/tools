@@ -4325,21 +4325,7 @@ const esc = (str) => {
                     </table>
                 
 
-    <div id="student-transfer-overlay" class="student-transfer-overlay" hidden>
-      <section class="student-transfer-dialog" role="dialog" aria-modal="true" aria-labelledby="student-transfer-title">
-        <div class="student-transfer-head"><h2 id="student-transfer-title">↗ Leerling verplaatsen</h2><button type="button" class="student-transfer-close" aria-label="Sluiten" onclick="closeStudentTransfer()">✕</button></div>
-        <p>Verplaats een leerling naar een andere klas, met behoud van de behaalde bekers, sterren, duimpjes en opgeslagen registraties.</p>
-        <div class="student-transfer-fields">
-          <label>Huidige klas<select id="transfer-from" onchange="refreshStudentTransferOptions()"></select></label>
-          <label>Leerling<select id="transfer-student"></select></label>
-          <label>Nieuwe klas<select id="transfer-to"></select></label>
-        </div>
-        <p class="student-transfer-note">De leerling verdwijnt uit de oude klassenlijst. Alle eerdere registraties worden aan de nieuwe klas gekoppeld. De oude zitplaats wordt vrijgemaakt; de nieuwe klas kan de leerling opnieuw indelen.</p>
-        <div class="student-transfer-actions"><button type="button" class="btn btn-secondary" onclick="closeStudentTransfer()">Annuleren</button><button type="button" class="btn btn-primary" onclick="confirmStudentTransfer()">↗ Leerling verplaatsen</button></div>
-      </section>
-    </div>
-</body>
-                </html>
+
             `;
 
             printWindow.document.write(htmlContent);
@@ -4448,6 +4434,20 @@ const esc = (str) => {
             updateTimerDisplay();
         }
     </script>
+
+    <div id="student-transfer-overlay" class="student-transfer-overlay" hidden>
+      <section class="student-transfer-dialog" role="dialog" aria-modal="true" aria-labelledby="student-transfer-title">
+        <div class="student-transfer-head"><h2 id="student-transfer-title">↗ Leerling verplaatsen</h2><button type="button" class="student-transfer-close" aria-label="Sluiten" onclick="closeStudentTransfer()">✕</button></div>
+        <p>Verplaats een leerling naar een andere klas, met behoud van de behaalde bekers, sterren, duimpjes en opgeslagen registraties.</p>
+        <div class="student-transfer-fields">
+          <label>Huidige klas<select id="transfer-from" onchange="refreshStudentTransferOptions()"></select></label>
+          <label>Leerling<select id="transfer-student"></select></label>
+          <label>Nieuwe klas<select id="transfer-to"></select></label>
+        </div>
+        <p class="student-transfer-note">De leerling verdwijnt uit de oude klassenlijst. Alle eerdere registraties worden aan de nieuwe klas gekoppeld. De oude zitplaats wordt vrijgemaakt; de nieuwe klas kan de leerling opnieuw indelen.</p>
+        <div class="student-transfer-actions"><button type="button" class="btn btn-secondary" onclick="closeStudentTransfer()">Annuleren</button><button type="button" class="btn btn-primary" onclick="confirmStudentTransfer()">↗ Leerling verplaatsen</button></div>
+      </section>
+    </div>
 
     <!-- QuietQuest runs in an isolated frame; the Check-in class stays exactly as it was. -->
     <div id="trophy-leaderboard" role="dialog" aria-modal="true" aria-label="Trofeeënklassement" aria-hidden="true">
