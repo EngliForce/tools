@@ -67,7 +67,7 @@
             gap: 0.8rem;
             height: 100%;
         }
-        #settings-screen.active, #overview-screen.active, #period-overview-screen.active, #edit-history-screen.active, #student-overview-screen.active {
+        #settings-screen.active, #overview-screen.active, #period-overview-screen.active, #edit-history-screen.active, #student-overview-screen.active, #student-cards-screen.active {
             overflow-y: auto;
             padding-right: 4px;
         }
@@ -626,7 +626,7 @@
         @media (prefers-reduced-motion: reduce) { .star-award-toast { animation:none; } }
 
         .trophy-celebration-modal { z-index: 2200; }
-        .trophy-celebration-modal .modal-card { max-width: 760px; width: 94%; overflow: hidden; border: 2px solid #fbbf24; background: radial-gradient(circle at top, #25355c 0%, #111827 72%); }
+        .trophy-celebration-modal .modal-card { max-width: 760px; width: 94%; overflow: auto; border: 2px solid #fbbf24; background: radial-gradient(circle at top, #25355c 0%, #111827 72%); }
         .trophy-celebration-wrap { position: relative; text-align: center; padding: 0.5rem 0 0.2rem; }
         .trophy-celebration-burst { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
         .trophy-confetti { position: absolute; top: -14%; font-size: 1.6rem; opacity: 0; animation: trophy-confetti-fall 3.8s linear forwards; filter: drop-shadow(0 4px 10px rgba(0,0,0,.35)); }
@@ -645,6 +645,13 @@
             70% { transform: translateY(0) scale(1); }
         }
         .trophy-celebration-sub { color: #fde68a; font-size: 1rem; margin-top: -0.3rem; margin-bottom: 1rem; }
+        .lesson-reward-totals { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap: .85rem; margin:.9rem 0 1.1rem; }
+        .lesson-reward-total { border-radius:18px; padding:.85rem .5rem; border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.08); }
+        .lesson-reward-total.stars { border-color:#fbbf24; background:linear-gradient(145deg,rgba(251,191,36,.19),rgba(251,191,36,.04)); }
+        .lesson-reward-total.thumbs { border-color:#4ade80; background:linear-gradient(145deg,rgba(74,222,128,.18),rgba(74,222,128,.04)); }
+        .lesson-reward-total strong { display:block; font-size:clamp(2rem,5vw,3.8rem); line-height:1.15; font-weight:900; color:#fff; font-variant-numeric:tabular-nums; }
+        .lesson-reward-total span { display:block; margin-top:.3rem; font-size:clamp(.85rem,2vw,1.1rem); color:#f8fafc; font-weight:700; }
+        .trophy-winners-grid:empty { display:none; }
         .trophy-winners-grid { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 1.1rem 0 0.6rem; }
         .trophy-winner-card { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); border: 1px solid rgba(251,191,36,.4); border-radius: 18px; padding: 1rem .8rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.18); animation: trophy-card-pop .6s ease both; }
         .trophy-winner-card:nth-child(2n) { animation-delay: .08s; }
@@ -925,15 +932,11 @@ body.map-presenting .class-stars-container {display:none !important;}
 #checkin-screen.map-focus .seat-item .student-board-card.seating-name-card.trophy-material .s-status,
 #checkin-screen.map-focus .seat-item .student-board-card.seating-name-card.trophy-material .seat-badge{color:var(--text) !important;}
 
-.student-board-card.trophy-material.copper{--surface:linear-gradient(145deg,#f6b77d 0%,#be6c36 35%,#8f4025 66%,#ef9f60);--border:#70381f;--text:#fff8e9;--shadow:0 1px 2px #4e230e;--pattern:repeating-linear-gradient(105deg,#fff3 0px,transparent 2px,transparent 7px,#421b201a 9px)}
+.student-board-card.trophy-material.bronze{--surface:linear-gradient(145deg,#f6b77d 0%,#be6c36 35%,#8f4025 66%,#ef9f60);--border:#70381f;--text:#fff8e9;--shadow:0 1px 2px #4e230e;--pattern:repeating-linear-gradient(105deg,#fff3 0px,transparent 2px,transparent 7px,#421b201a 9px)}
 .student-board-card.trophy-material.silver{--surface:linear-gradient(148deg,#fcffff,#b8c2cd 32%,#8294a8 53%,#e0e7eb 75%,#9daebe);--border:#697888;--text:#152a42;--pattern:linear-gradient(120deg,#fff9 0%,transparent 27%,#fff7 48%,transparent 56%,#fff6 100%)}
 .student-board-card.trophy-material.gold{--surface:linear-gradient(140deg,#fff7ac,#edbd30 33%,#bd8015 57%,#ffe47a 80%,#ca8d1e);--border:#9a6510;--text:#402b00;--pattern:repeating-linear-gradient(110deg,#fff3 0 2px,transparent 2px 11px)}
 .student-board-card.trophy-material.emerald{--surface:linear-gradient(140deg,#4cecb7 0%,#087858 36%,#064e46 56%,#18af79 85%);--border:#b8f5dc;--text:#fff;--shadow:0 1px 2px #042c22;--pattern:conic-gradient(from 25deg at 40% 40%,#ffffff55 0 15deg,transparent 15deg 85deg,#001f2560 95deg 155deg,transparent 175deg 295deg,#ffffff33 340deg)}
-.student-board-card.trophy-material.sapphire{--surface:linear-gradient(135deg,#83b8ff,#285ed4 30%,#13266d 57%,#3f7fea 84%);--border:#b6d5ff;--text:#fff;--shadow:0 1px 2px #0e1747;--pattern:conic-gradient(from 35deg at 52% 33%,#ffffff4a 0 13deg,transparent 18deg 92deg,#071d6a80 110deg 170deg,transparent 180deg 275deg,#92c6ff6b 300deg 345deg)}
-.student-board-card.trophy-material.ruby{--surface:linear-gradient(135deg,#ff9cb0,#de245b 30%,#801338 58%,#e03a61 88%);--border:#ffb1c6;--text:#fff;--shadow:0 1px 2px #43031d;--pattern:conic-gradient(from 60deg at 63% 45%,#ffffff55 0 12deg,transparent 25deg 100deg,#31041777 120deg 195deg,transparent 220deg 320deg,#ffdddb33 340deg)}
-.student-board-card.trophy-material.amethyst{--surface:linear-gradient(135deg,#e6b4ff,#9750d0 30%,#4b2381 58%,#bb77e9 88%);--border:#edc8ff;--text:#fff;--shadow:0 1px 2px #34114e;--pattern:conic-gradient(from 110deg at 36% 45%,#ffffff50 0 20deg,transparent 25deg 102deg,#230e5377 120deg 195deg,transparent 210deg 315deg,#fff6 341deg)}
-.student-board-card.trophy-material.diamond{--surface:linear-gradient(135deg,#f8ffff,#8fe7f1 30%,#4eafce 52%,#e9ffff 76%,#9bc7fb);--border:#f4ffff;--text:#07334b;--pattern:conic-gradient(from 75deg at 50% 40%,#fff 0 19deg,#94d5f0 22deg 80deg,#fff8 95deg 155deg,#217b9c50 170deg 215deg,#fff 225deg 245deg,#6bd3ef6a 250deg 325deg,#fff 340deg)}
-.student-board-card.trophy-material.tourmaline{--surface:linear-gradient(135deg,#ffb5df 0%,#fa47b5 23%,#be167f 53%,#ff7acb 77%,#790a65 100%);--border:#ffd0f6;--text:#fff;--shadow:0 3px 12px #bd167e66;--pattern:conic-gradient(from 25deg at 65% 35%,transparent 0deg,#fff8 18deg,transparent 43deg 110deg,#ffdef96b 145deg,transparent 185deg 280deg,#fff7 322deg,transparent 360deg)}
+.student-board-card.trophy-material.diamond{--surface:linear-gradient(125deg,#f9ffff 0%,#b4e9ff 16%,#c9b8ff 31%,#f8e6ff 44%,#a7f5e8 58%,#fff5ba 72%,#b4dbff 87%,#fff);--border:#f5ffff;--text:#102740;--shadow:0 1px 2px #ffffffcc;--pattern:conic-gradient(from 25deg at 18% 32%,#fff9 0deg 35deg,#b2b7ff55 35deg 85deg,#fff1 85deg 125deg,#72e9f555 125deg 180deg,#fff8 180deg 230deg,#f9aaff55 230deg 285deg,#fff2 285deg 360deg),conic-gradient(from 80deg at 75% 65%,#fff9 0deg 38deg,#9ac3fc55 38deg 80deg,#fff1 80deg 155deg,#b4fbe177 155deg 205deg,#fff8 205deg 255deg,#ffe6b955 255deg 300deg,#fff1 300deg 360deg);box-shadow:inset 0 0 8px #fff,0 0 10px #a5eaff99!important}
 .student-board-card.trophy-material.pearl{--surface:linear-gradient(125deg,#fff5fc,#b7f4f3 27%,#e8c1f0 45%,#fcf3dc 65%,#abd5ff 84%,#faf8ff);--border:#e9ffff;--text:#333b68;--pattern:linear-gradient(130deg,#fff9,transparent 26%,#edfff877 48%,transparent 65%,#ffbdec5c 90%)}
 
 /* Kleine, oproepbare legenda. De voorbeelden gebruiken precies dezelfde materiaal-CSS als de leerlingtegels. */
@@ -975,6 +978,156 @@ body.map-presenting .class-stars-container {display:none !important;}
 .student-transfer-note{background:#ffffff10;border-left:3px solid #a7f3d0;padding:12px;border-radius:8px}
 .student-transfer-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px;margin-top:18px}
 @media (max-width:520px){.student-transfer-actions button{flex:1}}
+
+/* Ruime, snelle registratie-popup voor het gedragsscherm. */
+#behaviour-popup {z-index:12500;padding:16px;align-items:center;justify-content:center;}
+#behaviour-popup .behaviour-popup-card {background:linear-gradient(155deg,#1c2543,#111a31);color:#f8fafc;border:1px solid #7183a5;border-radius:20px;box-shadow:0 30px 90px #000b;width:min(760px,96vw);max-height:min(90dvh,850px);display:flex;flex-direction:column;overflow:hidden;padding:0;text-align:left;}
+.behaviour-popup-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 24px 12px;}
+.behaviour-popup-eyebrow{font-size:12px;letter-spacing:1.6px;color:#a6bbdb;font-weight:800;text-transform:uppercase;}
+#behaviour-popup-title{font-size:clamp(23px,3vw,34px);line-height:1.2;color:white;margin:4px 0;}
+.behaviour-popup-close{background:#334155;color:white;border:1px solid #718096;border-radius:12px;padding:8px 14px;font-size:19px;cursor:pointer;flex:none;}
+.behaviour-popup-sub{padding:0 24px 16px;color:#bdcce6;font-size:14px;}
+.behaviour-popup-options{padding:3px 24px 20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;overflow-y:auto;min-height:0;}
+.behaviour-popup-option{min-height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px;cursor:pointer;text-align:left;background:#253350;color:#f8fafc;border:2px solid #4d6283;border-radius:13px;padding:12px 14px;font-size:clamp(14px,1.3vw,18px);font-weight:750;transition:background .1s,border-color .1s;}
+.behaviour-popup-option[data-active="true"]{background:#174d46;border-color:#65e8c1;}
+.behaviour-popup-option .mark{display:grid;place-items:center;flex:none;width:25px;height:25px;border:2px solid #93a6c1;border-radius:7px;background:#111b31;font-size:18px;}
+.behaviour-popup-option[data-active="true"] .mark{background:#10b981;border-color:#a6f5da;color:#071b19;}
+.behaviour-popup-option:hover,.behaviour-popup-option:focus-visible{outline:2px solid #adbcff;outline-offset:1px;}
+.behaviour-popup-foot{display:flex;justify-content:flex-end;padding:16px 24px;border-top:1px solid #ffffff24;background:#141d34;}
+.behaviour-popup-foot button{background:#a5b4fc;color:#11152c;border:0;border-radius:10px;padding:11px 22px;font-size:16px;font-weight:800;}
+@media(max-width:620px){.behaviour-popup-options{grid-template-columns:1fr;padding:3px 14px 14px}.behaviour-popup-head{padding:14px}.behaviour-popup-sub{padding:0 14px 12px}.behaviour-popup-foot{padding:12px 14px}.behaviour-popup-option{min-height:47px}}
+
+/* CHECK-IN RESPONSIVE LAYOUT: no browser zoom needed. */
+html, body { height:100%; min-height:0; }
+body {height:100dvh; min-height:0; overflow:hidden;}
+body > header {flex:0 0 auto; min-height:0; padding:clamp(5px,.65vh,9px) clamp(9px,1vw,18px);}
+body > header h1 {font-size:clamp(16px,1.5vw,22px);}
+body > header .header-actions {gap:clamp(3px,.3vw,8px);}
+body > header .header-actions .btn {padding:clamp(4px,.6vh,8px) clamp(6px,.55vw,10px);font-size:clamp(10px,.8vw,13px);}
+body > main {flex:1 1 0; height:auto; min-height:0; padding:clamp(5px,.6vh,10px); width:100%; max-width:none; overflow:hidden;}
+#checkin-screen.active,#mgmt-screen.active {flex:1 1 0;min-height:0; height:100%; overflow:hidden; gap:0;}
+#checkin-screen .checkin-container-wrapper,#mgmt-screen .checkin-container-wrapper {height:100%; min-height:0; display:flex; flex-direction:column; overflow:hidden; gap:clamp(4px,.5vh,8px);}
+#checkin-screen .checkin-header-bar {flex:0 0 auto; padding:clamp(5px,.6vh,9px) clamp(8px,.8vw,13px);margin:0;gap:3px;}
+#checkin-screen .checkin-header-bar > div:first-child {gap:clamp(4px,.6vw,10px) !important;}
+#checkin-screen #dynamic-greeting-text {font-size:clamp(17px,2.1vw,31px) !important; margin-bottom:0 !important;line-height:1.04;}
+#checkin-screen #checkin-class-title {font-size:clamp(12px,1.2vw,17px) !important;}
+#checkin-screen .checkin-header-bar .btn {padding:5px 9px;font-size:clamp(11px,.85vw,14px);}
+#checkin-screen .teacher-bottom-bar,#mgmt-screen .teacher-bottom-bar {position:relative; flex:0 0 auto; min-height:0; margin:0; padding:clamp(5px,.7vh,9px) clamp(7px,.8vw,12px); gap:clamp(4px,.55vw,9px); border-radius:9px;}
+#checkin-screen .teacher-bottom-bar .flex-actions, #mgmt-screen .teacher-bottom-bar .flex-actions {gap:clamp(4px,.5vw,8px); flex-wrap:wrap;justify-content:center;}
+#checkin-screen .teacher-bottom-bar .btn,#mgmt-screen .teacher-bottom-bar .btn {padding:clamp(5px,.6vh,8px) clamp(7px,.6vw,12px);font-size:clamp(11px,.8vw,13px);line-height:1.2;white-space:normal;}
+#checkin-screen .checkin-grid:not(.free-plan) {display:grid; flex:1 1 0; min-height:0; overflow-y:auto; overflow-x:hidden; padding:3px; gap:clamp(4px,.6vh,9px);grid-template-columns:repeat(var(--checkin-cols,6),minmax(0,1fr));grid-template-rows:repeat(var(--checkin-rows,5),minmax(0,1fr));align-content:stretch;}
+#checkin-screen .checkin-grid:not(.free-plan) .student-board-card {min-width:0;min-height:0; overflow:hidden; padding:clamp(4px,.75vh,12px);border-radius:clamp(7px,.7vw,13px);gap:clamp(1px,.3vh,5px);}
+#checkin-screen .checkin-grid:not(.free-plan) .student-board-card .s-name {font-size:clamp(12px,1.25vw,19px);margin:0;overflow-wrap:anywhere;line-height:1.15;}
+#checkin-screen .checkin-grid:not(.free-plan) .student-board-card .s-status {min-height:0;font-size:clamp(10px,.85vw,13px);line-height:1.15;}
+#checkin-screen .checkin-grid:not(.free-plan) .check-icon {width:clamp(20px,3vh,28px);height:clamp(20px,3vh,28px);}
+#checkin-screen .seating-plan-container.free-plan:not(.map-focus *) {max-width:min(100%, calc((100dvh - 190px) * 1.33333)); max-height:100%; align-self:center; flex:1 1 0; min-height:0; width:auto; aspect-ratio:1448/1086;}
+#mgmt-screen .checkin-header-bar {flex:0 0 auto;margin:0;padding:clamp(4px,.5vh,8px) 8px;gap:2px;}
+#mgmt-screen .checkin-header-bar > div:first-child {font-size:clamp(10px,.75vw,13px) !important;line-height:1.15;}
+#mgmt-screen #mgmt-class-title {font-size:clamp(16px,1.4vw,23px) !important;line-height:1.12;}
+#mgmt-screen .checkin-header-bar > button {margin-top:2px !important; padding:3px 8px;font-size:clamp(10px,.8vw,12px);}
+#mgmt-screen .attendance-pulse {margin:1px 0;gap:clamp(8px,1.4vw,18px);font-size:clamp(11px,.85vw,14px);line-height:1.12;}
+#mgmt-screen .checkin-header-bar > div:last-child {font-size:clamp(9px,.73vw,12px) !important;line-height:1.1;margin-top:1px !important;}
+#mgmt-screen #mgmt-grid-container {flex:1 1 0; min-height:0; height:0; overflow-y:auto; overflow-x:hidden; display:grid;gap:clamp(3px,.55vh,8px); padding:2px;grid-template-columns:repeat(var(--mgmt-cols,6),minmax(0,1fr));grid-template-rows:repeat(var(--mgmt-rows,5),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);align-content:stretch;}
+#mgmt-screen #mgmt-grid-container.mgmt-has-extra-rows {grid-template-rows:repeat(var(--mgmt-rows,5),minmax(0,1fr));grid-auto-rows:minmax(0,1fr);}
+#mgmt-screen .student-mgmt-card {min-height:0;min-width:0; overflow:hidden; padding:clamp(3px,.5vh,7px);border-radius:9px;gap:2px;justify-content:center;}
+#mgmt-screen .student-mgmt-card > div {width:100%;min-width:0;}
+#mgmt-screen .mgmt-header {gap:clamp(1px,.25vh,3px) !important;margin-bottom:2px !important;}
+#mgmt-screen .mgmt-header > div {gap:clamp(1px,.25vh,3px) !important;}
+#mgmt-screen .mgmt-name {font-size:clamp(11px,.95vw,16px);line-height:1.08;min-width:0;max-width:100%;padding:1px 2px;overflow-wrap:anywhere;}
+#mgmt-screen .mgmt-reward-controls {gap:clamp(1px,.2vw,4px) !important;flex-wrap:nowrap;}
+#mgmt-screen .mgmt-reward-controls button {font-size:clamp(10px,.78vw,13px)!important;padding:clamp(2px,.3vh,4px) clamp(3px,.35vw,6px)!important;line-height:1.1;}
+#mgmt-screen .mgmt-header > button {padding:clamp(2px,.35vh,5px) 6px;font-size:clamp(9px,.74vw,12px);line-height:1.1;align-self:center;}
+#mgmt-screen .badges-container {display:flex;flex-wrap:wrap;justify-content:center;gap:2px;margin:0 !important;max-height:2.4em;overflow:hidden;}
+#mgmt-screen .badges-container .tag-badge {font-size:clamp(9px,.7vw,11px);padding:1px 4px;line-height:1.15;}
+#mgmt-screen .teacher-bottom-bar > div:first-child,#checkin-screen .teacher-bottom-bar > div:first-child {font-size:clamp(10px,.75vw,12px) !important;}
+@media (max-width:1050px) {
+  #mgmt-screen #mgmt-grid-container {grid-template-columns:repeat(var(--mgmt-cols,5),minmax(0,1fr));}
+  #checkin-screen .checkin-grid:not(.free-plan) {grid-template-columns:repeat(var(--checkin-cols,5),minmax(0,1fr));}
+  #checkin-screen .teacher-bottom-bar,#mgmt-screen .teacher-bottom-bar {justify-content:center;}
+  #checkin-screen .teacher-bottom-bar > div:first-child,#mgmt-screen .teacher-bottom-bar > div:first-child {display:none;}
+}
+@media (max-height:650px){
+ #mgmt-screen .checkin-header-bar > div:first-child,#mgmt-screen .checkin-header-bar > div:last-child {display:none;}
+ #mgmt-screen .checkin-header-bar{gap:0;}
+ #checkin-screen .checkin-header-bar{padding:3px 7px;}
+ #checkin-screen #dynamic-greeting-text {font-size:18px !important;}
+ #mgmt-screen .teacher-bottom-bar .btn {padding:4px 6px;}
+}
+
+
+/* Rewards legend and achievement summary */
+#trophy-legend{z-index:9100}
+#trophy-legend .legend-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+#trophy-legend .legend-sample{min-height:0;height:68px}
+#trophy-legend .legend-section-title{font-size:17px;margin:12px 0 10px;color:#fde68a}
+.achievement-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.achievement-legend-group{background:#ffffff0b;border:1px solid #ffffff25;border-radius:12px;padding:10px;min-width:0}
+.achievement-legend-group h3{font-size:13px;margin:0 0 8px;color:#fde68a}
+.achievement-legend-row{display:grid;grid-template-columns:24px minmax(0,1fr) auto;align-items:center;gap:5px;font-size:12px;padding:6px 0;border-top:1px solid #ffffff15}
+.achievement-legend-row strong{font-size:11px;color:#cbd5e1;white-space:nowrap}
+.achievement-emoji{font-size:20px;line-height:1}
+#trophy-leaderboard .rank-achievements{grid-column:2/-1;display:flex;align-items:center;flex-wrap:wrap;gap:6px;padding-top:3px}
+.rank-award,.rank-total{display:inline-flex;align-items:center;gap:4px;padding:4px 8px;background:#ffffff0d;border:1px solid #ffffff26;border-radius:9px;font-size:14px;font-weight:700;white-space:nowrap}
+#checkin-screen.map-focus .seat-badge.achievement-badge{padding:0 1px;min-width:0}
+@media(max-width:720px){.achievement-legend{grid-template-columns:1fr}.achievement-legend-row{font-size:14px}.achievement-legend-row strong{font-size:12px}}
+@media(max-width:440px){#trophy-legend .legend-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+
+/* Bulk encouragement panel: independent reward selections, no page resizing. */
+#class-rewards-modal{z-index:2400;padding:12px;}
+#class-rewards-modal .reward-dialog{display:flex;flex-direction:column;gap:12px;width:min(960px,100%);max-height:calc(100dvh - 24px);padding:clamp(12px,2vw,24px);background:#152238;border:1px solid #475569;border-radius:20px;box-shadow:0 24px 80px #0009;color:#f8fafc;overflow:hidden;}
+.reward-head,.reward-footer,.reward-selection-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;flex-shrink:0;}
+.reward-head h2{margin:0;font-size:clamp(20px,3vw,30px)}
+.reward-sub{color:#cbd5e1;font-size:14px;line-height:1.35;margin:0;flex-shrink:0}
+.reward-switches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex-shrink:0;}
+.reward-switch{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:10px 12px;border:1px solid #64748b;border-radius:12px;background:#24344a;cursor:pointer;font-weight:800;min-width:0;}
+.reward-switch:has(input:checked){background:#164e3b;border-color:#34d399;}
+.reward-switch input{appearance:none;flex:none;width:44px;height:26px;border-radius:18px;background:#64748b;position:relative;cursor:pointer;margin:0;}
+.reward-switch input:before{content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:white;transition:transform .15s;}
+.reward-switch input:checked{background:#10b981;}.reward-switch input:checked:before{transform:translateX(18px);}
+.reward-switch input:focus-visible,.reward-student button:focus-visible,.reward-cell input:focus-visible{outline:3px solid #38bdf8;outline-offset:3px;}
+.reward-student-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-height:0;overflow:auto;align-content:start;padding:2px;}
+.reward-student{display:flex;flex-direction:column;gap:5px;border:1px solid #475569;background:#1e293b;border-radius:11px;padding:8px;min-width:0;}
+.reward-student.is-selected{border-color:#34d399;background:#123d32;}.reward-student.is-absent{opacity:.5;}
+.reward-student-name{font:inherit;font-weight:800;font-size:clamp(14px,1.5vw,18px);background:none;border:0;text-align:left;color:inherit;cursor:pointer;overflow-wrap:anywhere;padding:0;min-height:28px;}
+.reward-student-name:disabled{cursor:default;}.reward-student-cells{display:flex;gap:6px;flex-wrap:wrap;}
+.reward-cell{display:flex;align-items:center;justify-content:center;gap:5px;flex:1;background:#ffffff0b;border:1px solid #ffffff20;border-radius:8px;padding:6px;cursor:pointer;min-height:34px;font-weight:700;}
+.reward-cell:has(input:checked){border-color:#6ee7b7;background:#047857;}.reward-cell input{width:18px;height:18px;accent-color:#10b981;flex:none;}.reward-cell input:disabled{cursor:not-allowed;}
+.reward-footer{border-top:1px solid #ffffff25;padding-top:10px;}.reward-footer .btn{min-height:42px;}.reward-status{color:#a7f3d0;font-weight:700;min-height:20px;font-size:14px;}
+@media(max-width:700px){.reward-student-list{grid-template-columns:repeat(2,minmax(0,1fr));}.reward-switch{font-size:13px;padding:8px;}.reward-dialog{gap:8px!important;}}
+
+
+/* Second Chance: compact warning indicator without changing trophy colours. */
+.sc-badge{display:inline-flex;align-items:center;justify-content:center;gap:3px;white-space:nowrap;line-height:1;z-index:3;position:relative;font-size:clamp(10px,.9vw,15px);vertical-align:middle;flex-shrink:0;}
+.sc-dots{display:inline-flex;align-items:center;gap:2px;}
+.sc-dot{display:inline-block;width:clamp(5px,.47vw,8px);height:clamp(5px,.47vw,8px);border-radius:50%;background:#64748b;border:1px solid #cbd5e1;box-sizing:border-box;}
+.sc-dot.filled{background:#22c55e;border-color:#dcfce7;}
+.student-board-card.sc-warning,.student-mgmt-card.sc-warning,.student-board-card.trophy-material.sc-warning.checked-in{outline:2px solid #f59e0b!important;outline-offset:-3px!important;}
+.student-board-card>.sc-badge{display:flex;flex-direction:column;gap:2px;}
+.seating-name-card>.sc-badge{flex-direction:row;font-size:clamp(8px,.72vw,12px);}
+.seating-name-card>.sc-badge .sc-dot{width:clamp(4px,.36vw,6px);height:clamp(4px,.36vw,6px);}
+.mgmt-name .sc-badge{margin-left:4px;}
+.sc-legend{background:#1e293b;border:1px solid #475569;border-radius:12px;padding:12px;color:#e2e8f0;font-size:.88rem;line-height:1.45;}
+.sc-legend p{margin:5px 0;}.sc-example{display:flex;align-items:center;justify-content:center;gap:12px;border:2px solid #f59e0b;border-radius:8px;padding:8px;margin-bottom:8px;max-width:170px;}.sc-legend-minor{color:#cbd5e1;}
+
+
+/* Student cards */
+.student-card-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1rem;align-items:end}
+.student-card-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.student-card-picker{overflow:auto;display:flex;flex-direction:column;gap:.7rem;padding-right:4px}
+.student-card-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(168,85,247,.14));border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.9rem 1rem;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.student-card-row label{display:flex;align-items:center;gap:.85rem;cursor:pointer;flex:1;min-width:0}
+.student-card-row input[type="checkbox"]{width:18px;height:18px;accent-color:#fbbf24;flex-shrink:0}
+.student-card-row-main{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+.student-card-row-name{font-weight:800;font-size:1rem;color:#fff;overflow-wrap:anywhere}
+.student-card-row-class{font-size:.82rem;color:#cbd5e1}
+.student-card-row-stats{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end}
+.student-card-mini-badge{display:inline-flex;align-items:center;gap:.28rem;padding:.3rem .55rem;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.12);font-size:.85rem;font-weight:700;color:#fff}
+.student-card-status{font-size:.9rem;color:#fde68a;font-weight:700}
+.student-card-count{font-size:.95rem;color:#cbd5e1;font-weight:700}
+.student-card-empty{padding:1.2rem;border:1px dashed rgba(255,255,255,.25);border-radius:14px;color:#cbd5e1;background:rgba(15,23,42,.25)}
+@media(max-width:700px){.student-card-row{align-items:flex-start;flex-direction:column}.student-card-row-stats{justify-content:flex-start}}
+
 </style>
 </head>
 <body>
@@ -986,6 +1139,7 @@ body.map-presenting .class-stars-container {display:none !important;}
             <button class="btn btn-secondary btn-sm" id="btn-to-student" onclick="showStudentOverviewScreen()">🧑‍🎓 Student Info</button>
             <button class="btn btn-secondary btn-sm" id="btn-to-overview" onclick="showOverviewScreen()">📊 History</button>
             <button class="btn btn-secondary btn-sm" id="btn-to-period" onclick="showPeriodOverviewScreen()">📅 Period Overview</button>
+            <button class="btn btn-secondary btn-sm" id="btn-to-cards" onclick="showStudentCardsScreen()">🪪 Student Cards</button>
         </div>
     </header>
 
@@ -1032,7 +1186,7 @@ body.map-presenting .class-stars-container {display:none !important;}
                         <div class="flex-actions" style="justify-content: space-between; align-items: center;">
                             <span id="student-count-preview" style="font-size: 0.85rem; color: #94a3b8;">0 students</span>
                             <button class="btn btn-secondary btn-sm" onclick="saveClassToStorage()">💾 Save Class</button>
-                            <button class="btn btn-warning btn-sm" onclick="openTrophyLeaderboard()">🏆 Klassenklassement</button>
+                            <button class="btn btn-warning btn-sm" onclick="openTrophyLeaderboard()">🏆 Class Leaderboard</button>
                             <button class="btn btn-secondary btn-sm" onclick="openStudentTransfer()">↗ Leerling verplaatsen</button>
                         </div>
                     </div>
@@ -1137,7 +1291,7 @@ body.map-presenting .class-stars-container {display:none !important;}
                                     <span class="slider"></span>
                                 </label>
                                 <button class="btn btn-info btn-sm" onclick="createNewSeatingPlan()" title="Generate a new plan using saved class rules and preferred mode">🎲 New Plan</button>
-                                <button class="btn btn-warning btn-sm" onclick="openTrophyLeaderboard()">🏆 Klassenklassement</button>
+                                <button class="btn btn-warning btn-sm" onclick="openTrophyLeaderboard()">🏆 Class Leaderboard</button>
                                 <button class="btn btn-secondary btn-sm" onclick="togglePlanEditor()" id="edit-plan-btn">✏️ Edit Plan</button>
                             </div>
                         </div>
@@ -1156,7 +1310,7 @@ body.map-presenting .class-stars-container {display:none !important;}
                     <button class="btn btn-secondary btn-sm" onclick="togglePlanEditor()">✓ Done</button>
                 </div>
                 <div id="checkin-grid-container" class="checkin-grid"></div>
-                <button id="trophy-legend-launch" type="button" onclick="openTrophyLegend()" aria-haspopup="dialog" aria-controls="trophy-legend" title="Bekijk wat de kleuren van de tegels betekenen">🏆 Kleurenlegenda</button>
+                <button id="trophy-legend-launch" type="button" onclick="openTrophyLegend()" aria-haspopup="dialog" aria-controls="trophy-legend" title="View tile colours and achievements">🏆 Rewards Legend</button>
                 <div id="map-focus-tools" aria-label="Plattegrond afsluiten">
                     <button type="button" onclick="closeMapFocus()" title="Terug naar de gewone weergave (Esc)">✕ Normale weergave</button>
                 </div>
@@ -1177,7 +1331,7 @@ body.map-presenting .class-stars-container {display:none !important;}
                 <div class="checkin-header-bar" style="flex-direction: column; justify-content: center; text-align: center;">
                     <div style="font-size: 0.9rem; color: #cbd5e1; text-transform: uppercase; letter-spacing: 1px;">Lesson Registration & Remarks</div>
                     <div style="font-size: 1.4rem; font-weight: 800; color: #38bdf8;" id="mgmt-class-title">Class</div>
-                    <button class="btn btn-secondary btn-sm" type="button" onclick="openTrophyLegend()" aria-haspopup="dialog" aria-controls="trophy-legend" style="margin-top:7px;align-self:center">🏆 Kleurenlegenda</button>
+                    <button class="btn btn-secondary btn-sm" type="button" onclick="openTrophyLegend()" aria-haspopup="dialog" aria-controls="trophy-legend" style="margin-top:7px;align-self:center">🏆 Rewards Legend</button>
                     <div class="attendance-pulse" id="mgmt-attendance-status" aria-live="polite"><span class="present">✅ Present: 0</span><span class="absent">❌ Absent: 0</span><span class="total">Total: 0</span></div>
                     <div style="font-size: 0.9rem; color: #94a3b8; margin-top: 0.3rem;">Unchecked students are automatically marked absent</div>
                 </div>
@@ -1188,9 +1342,10 @@ body.map-presenting .class-stars-container {display:none !important;}
                 <div class="teacher-bottom-bar">
                     <div style="font-size: 0.9rem; font-weight: 600; color: #cbd5e1;">Teacher Controls:</div>
                     <div class="flex-actions" style="flex-wrap: wrap;">
+                        <button class="btn btn-success" id="open-class-rewards" onclick="openClassRewards()">👍 ⭐ Class Rewards</button>
                         <button class="btn btn-warning" id="open-star-timer" onclick="openStarTimerModal()">⭐ Star Timer</button>
                         <button class="btn btn-info" type="button" onclick="openQuietQuestPopup()" title="Open de geluidschallenge in een pop-up">🎈 QuietQuest</button>
-                        <button class="btn btn-warning" type="button" onclick="openTrophyLeaderboard()">🏆 Klassenklassement</button>
+                        <button class="btn btn-warning" type="button" onclick="openTrophyLeaderboard()">🏆 Class Leaderboard</button>
                         <button class="btn btn-warning" onclick="openStarPicker()">⭐ Random Ster</button>
                         <button class="btn btn-secondary" onclick="createNewSeatingPlan()">🪑 Create Seating Plan</button>
                         <button class="btn btn-info" onclick="openGroupMaker()">🧑‍🤝‍🧑 Group Maker</button>
@@ -1294,6 +1449,43 @@ body.map-presenting .class-stars-container {display:none !important;}
                 <div id="student-overview-results" style="overflow-y: auto; flex: 1; padding-right: 5px; display: flex; flex-direction: column; gap: 0.8rem;"></div>
             </div>
         </div>
+
+        <div id="student-cards-screen" class="screen">
+            <div class="glass-card" style="height: 100%; display: flex; flex-direction: column;">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 0.8rem; gap:1rem; flex-wrap:wrap;">
+                    <div>
+                        <h2>🪪 Print Student Cards</h2>
+                        <div style="color:#cbd5e1; font-size:.92rem; margin-top:.2rem;">Download print-friendly student cards with a simple English legend. Four cards per A4 page.</div>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="showSettingsScreen()">⬅ Back to Setup</button>
+                </div>
+                <div class="student-card-tools">
+                    <div class="form-group">
+                        <label for="student-cards-class-filter">Filter Class:</label>
+                        <select id="student-cards-class-filter" onchange="renderStudentCardList()">
+                            <option value="">All Classes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-cards-search">Search student:</label>
+                        <input type="text" id="student-cards-search" placeholder="Type a name..." oninput="renderStudentCardList()">
+                    </div>
+                    <div class="form-group">
+                        <label>Selected cards:</label>
+                        <div id="student-cards-count" class="student-card-count">0 selected</div>
+                    </div>
+                </div>
+                <div class="student-card-actions">
+                    <button class="btn btn-info btn-sm" onclick="selectVisibleStudentCards(true)">✅ Select visible</button>
+                    <button class="btn btn-warning btn-sm" onclick="selectVisibleStudentCards(false)">🧹 Clear visible</button>
+                    <button class="btn btn-secondary btn-sm" onclick="clearAllStudentCardSelections()">♻️ Clear all</button>
+                    <button class="btn btn-success btn-sm" data-card-pdf onclick="printSelectedStudentCards()">📥 Download PDF</button>
+                    <button class="btn btn-secondary btn-sm" data-card-pdf onclick="printSelectedStudentCards(true)">🖨️ PDF Preview / Print</button>
+                </div>
+                <div id="student-cards-list" class="student-card-picker"></div>
+            </div>
+        </div>
+
     </main>
 
     <div id="welcome-modal" class="modal-overlay">
@@ -1460,6 +1652,10 @@ body.map-presenting .class-stars-container {display:none !important;}
                 <h3 style="font-size: 2rem; margin-bottom: 0.3rem;">Trophy Time!</h3>
                 <p class="trophy-celebration-sub">A new trophy has been earned in this lesson!</p>
                 <div id="trophy-winners-grid" class="trophy-winners-grid"></div>
+                <div class="lesson-reward-totals" aria-label="Class rewards earned this lesson">
+                    <div class="lesson-reward-total stars"><strong>⭐ <span id="lesson-stars-total" style="display:inline;font:inherit;color:inherit;margin:0">0</span></strong><span>Stars earned this lesson</span></div>
+                    <div class="lesson-reward-total thumbs"><strong>👍 <span id="lesson-thumbs-total" style="display:inline;font:inherit;color:inherit;margin:0">0</span></strong><span>Thumbs up earned this lesson</span></div>
+                </div>
                 <p class="trophy-celebration-note">Great job! Keep the positive streak going.</p>
                 <div class="flex-actions" style="justify-content: center; margin-top: 1.6rem;">
                     <button class="btn btn-warning" onclick="closeTrophyCelebration()">Continue</button>
@@ -1469,14 +1665,22 @@ body.map-presenting .class-stars-container {display:none !important;}
     </div>
 
 
-                    <div id="trophy-legend" role="dialog" aria-modal="true" aria-label="Betekenis van de trofee-tegels" hidden onclick="if(event.target===this)closeTrophyLegend()">
+                    <div id="trophy-legend" role="dialog" aria-modal="true" aria-label="Rewards Legend" hidden onclick="if(event.target===this)closeTrophyLegend()">
                     <div class="legend-panel" tabindex="-1">
                         <div class="legend-header">
-                            <div><h2>🏆 Trofee-tegels</h2><p>Hoe meer bekers je verdient, hoe bijzonderder jouw tegel!</p></div>
-                            <button type="button" class="legend-close" onclick="closeTrophyLegend()" title="Legenda sluiten" aria-label="Legenda sluiten">✕</button>
+                            <div><h2>🏆 Rewards Legend</h2><p>Earn trophies to unlock new tile colours and collect achievements.</p></div>
+                            <button type="button" class="legend-close" onclick="closeTrophyLegend()" title="Close legend" aria-label="Close legend">✕</button>
                         </div>
-                        <div class="legend-grid" id="trophy-legend-grid"></div>
-                        <div class="legend-bottom">De materialen verschijnen automatisch bij het aantal behaalde bekers. Zonder beker gebruik je de gewone tegel.</div>
+                        <div class="sc-legend"><p>🏆 <b>Trophy:</b> 10 good lessons in one streak.</p><p>⭐ <b>Star:</b> good effort, homework or bonus.</p><p>👍 <b>Thumbs up:</b> Great work.</p></div><h3 class="legend-section-title">Trophy Tile Colours</h3><div class="legend-grid" id="trophy-legend-grid"></div><h3 class="legend-section-title">Achievements</h3><div id="achievement-legend" class="achievement-legend"></div>
+                        <h3 class="legend-section-title">👎 Second Chance</h3>
+                        <div class="sc-legend"><div class="sc-example"><b>🔥 5</b> <span class="sc-badge"><span>👎</span><span class="sc-dots"><span class="sc-dot filled"></span><span class="sc-dot filled"></span><span class="sc-dot"></span><span class="sc-dot"></span><span class="sc-dot"></span></span></span></div>
+                        <p><b>First minor remark:</b> one warning; the streak stays the same. A maximum of one warning per lesson.</p>
+                        <p><b>Five good lessons in a row:</b> one green dot per good lesson, and +1 to the streak. After five, the warning disappears.</p>
+                        <p><b>Second minor remark before recovery:</b> the streak returns to zero and the warning clears.</p>
+                        <p><b>Behaviour or Sent out:</b> immediate streak reset. <b>Absent:</b> no change to the streak or warning.</p>
+                        <p><b>Ten good lessons:</b> a trophy and a clean start. Previously earned rewards stay yours.</p>
+                        <p class="sc-legend-minor">Minor remarks: Late, Device forgotten, Device not charged, Book forgotten, Notebook forgotten, Pen forgotten, Earphones forgotten, HW forgotten.</p></div>
+                        <div class="legend-bottom">Tile colours unlock automatically as you earn trophies. With no trophies, you keep the standard tile. Only your highest achievement in each category is shown.</div>
                     </div>
                 </div>
 
@@ -1541,26 +1745,29 @@ const esc = (str) => {
             }
         }
 
-        function showTrophyCelebration(winners, onClose) {
+        function showTrophyCelebration(winners, onClose, achievementWinners=[], lessonTotals={stars:0,thumbs:0}) {
             const modal = document.getElementById('trophy-celebration-modal');
             const grid = document.getElementById('trophy-winners-grid');
             const sub = modal.querySelector('.trophy-celebration-sub');
             const note = modal.querySelector('.trophy-celebration-note');
             trophyCelebrationCallback = typeof onClose === 'function' ? onClose : null;
-            buildTrophyConfetti();
-            grid.innerHTML = winners.map((winner, index) => `
-                <div class="trophy-winner-card" style="animation-delay:${(index * 0.08).toFixed(2)}s">
+            document.getElementById('lesson-stars-total').textContent=lessonTotals.stars;
+            document.getElementById('lesson-thumbs-total').textContent=lessonTotals.thumbs;
+            if(winners.length||achievementWinners.length||lessonTotals.stars||lessonTotals.thumbs) buildTrophyConfetti();
+            else document.getElementById('trophy-celebration-burst').innerHTML='';
+            const people=new Map(winners.map(w=>[w.name,{...w,awards:[]} ]));
+            achievementWinners.forEach(w=>{const current=people.get(w.name)||{name:w.name};people.set(w.name,{...current,awards:w.awards});});
+            const hasAwards=achievementWinners.length>0;
+            modal.querySelector('h3').textContent=hasAwards?'Achievement Unlocked!':winners.length?'Trophy Time!':'Lesson Rewards';
+            modal.querySelector('.trophy-main-icon').textContent=winners.length?'🏆':(achievementWinners[0]?.awards[0]?.emoji||(lessonTotals.stars?'⭐':lessonTotals.thumbs?'👍':'📋'));
+            grid.innerHTML=[...people.values()].map((winner,index)=>`
+                <div class="trophy-winner-card" style="animation-delay:${(index*.08).toFixed(2)}s">
                     <div class="trophy-winner-name">${esc(winner.name)}</div>
-                    <div class="trophy-winner-meta">🏆 Trophy #${winner.trophyCount}</div>
-                    <div class="trophy-winner-streak">Reached ${winner.streak} positive lessons in a row</div>
-                </div>
-            `).join('');
-            sub.innerText = winners.length === 1
-                ? 'A new trophy has been earned in this lesson!'
-                : `${winners.length} new trophies have been earned in this lesson!`;
-            note.innerText = winners.length === 1
-                ? 'Great job! Keep the positive streak going.'
-                : 'Fantastic work! Your class has earned multiple new trophies today.';
+                    ${winner.trophyCount?`<div class="trophy-winner-meta">🏆 Trophy #${winner.trophyCount}</div><div class="trophy-winner-streak">Completed ${winner.streak} good lessons</div>`:''}
+                    ${(winner.awards||[]).map(a=>`<div class="trophy-winner-meta">${a.emoji} ${esc(a.name)}</div>`).join('')}
+                </div>`).join('');
+            sub.innerText=hasAwards?'New achievements have been unlocked!':(winners.length===1?'A new trophy has been earned in this lesson!':winners.length?`${winners.length} new trophies have been earned in this lesson!`:'Here is what our class earned together today!');
+            note.innerText=(winners.length||hasAwards||lessonTotals.stars||lessonTotals.thumbs)?'Great job! Keep up the good work.':'A new chance to earn rewards next lesson.';
             modal.classList.add('active');
         }
 
@@ -1588,10 +1795,11 @@ const esc = (str) => {
 
         const availableTags = [
             { id: 'bonus_star', label: 'Bonus Star ⭐', color: '#fbbf24' },
-            { id: 'thumbs_up', label: 'Task completed 👍', color: '#16a34a' },
+            { id: 'thumbs_up', label: 'Great work 👍', color: '#16a34a' },
             { id: 'hw_done', label: 'HW Well Done', color: '#eab308' },
             { id: 'late', label: 'Late', color: '#f97316' },
             { id: 'device_forgotten', label: 'Device forgotten', color: '#64748b' },
+            { id: 'device_not_charged', label: 'Device not charged', color: '#ef4444' },
             { id: 'book_forgotten', label: 'Book forgotten', color: '#3b82f6' },
             { id: 'notebook_forgotten', label: 'Notebook forgotten', color: '#0ea5e9' },
             { id: 'pen_forgotten', label: 'Pen forgotten', color: '#14b8a6' },
@@ -1601,41 +1809,43 @@ const esc = (str) => {
             { id: 'behaviour', label: 'Behaviour', color: '#ea580c' }
         ];
 
-        function calculateAllTimeStats(history, className, studentName) {
-            let stars = 0;
-            let streak = 0;
-            let trophies = 0;
-            
-            const chronologicalHistory = [...history].sort((a, b) => a.timestamp - b.timestamp);
-            
-            chronologicalHistory.forEach(lesson => {
-                if (lesson.className === className) {
-                    const s = lesson.students.find(stu => stu.name === studentName);
-                    if (s && s.tags) {
-                        const isAbsent = s.tags.includes('absent');
-                        const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
-                        
-                        if (!isAbsent && !hasNegative) stars++;
-                        stars += s.tags.filter(t => t === 'hw_done').length;
-                        stars += s.tags.filter(t => t === 'bonus_star').length;
-                        
-                        // A negative remark resets only the current streak.
-                        // Trophies already earned are permanent.
-                        if (hasNegative) {
-                            streak = 0;
-                        } else if (!isAbsent) {
-                            streak++;
-                            if (streak % 10 === 0) trophies++;
-                        }
-                    }
+        // Preserve the original rules for existing lesson records. New records carry
+        // a version marker, so backups and earlier earned trophies stay compatible.
+        function advanceSecondChance(base,tags,isAbsent,useSecondChance=true,effortStarsOnly=true){
+            tags=Array.isArray(tags)?tags:[];
+            const negative=tags.some(t=>!['absent','hw_done','bonus_star','thumbs_up'].includes(t));
+            const serious=tags.some(t=>t==='behaviour'||t==='sent_out');
+            let streak=Number(base.streak)||0, trophies=Number(base.trophies)||0;
+            let warning=!!base.warning, recovery=warning?Math.max(0,Math.min(4,Number(base.recovery)||0)):0;
+            const stars=(Number(base.stars)||0)+(!effortStarsOnly&&!isAbsent&&!negative?1:0)+tags.filter(t=>t==='hw_done'||t==='bonus_star').length;
+            const thumbs=(Number(base.thumbs)||0)+tags.filter(t=>t==='thumbs_up').length;
+            if(!useSecondChance){
+                warning=false;recovery=0;
+                if(negative)streak=0;
+                else if(!isAbsent){streak++;if(streak%10===0)trophies++;}
+            }else if(!isAbsent){
+                if(serious||(negative&&warning)){
+                    streak=0;warning=false;recovery=0;
+                }else if(negative){
+                    warning=true;recovery=0;
+                }else{
+                    streak++;
+                    if(warning&&++recovery>=5){warning=false;recovery=0;}
+                    if(streak%10===0){trophies++;warning=false;recovery=0;}
                 }
-            });
-            const thumbs = chronologicalHistory.reduce((total, lesson) => {
-                if (lesson.className !== className) return total;
-                const student = (lesson.students || []).find(s => s.name === studentName);
-                return total + (student?.tags || []).filter(t => t === 'thumbs_up').length;
-            }, 0);
-            return { stars, streak, trophies, thumbs };
+            }
+            return {stars,streak,trophies,thumbs,warning,recovery};
+        }
+        function calculateAllTimeStats(history, className, studentName) {
+            let stats={stars:0,streak:0,trophies:0,thumbs:0,warning:false,recovery:0};
+            const chronologicalHistory=[...history].sort((a,b)=>a.timestamp-b.timestamp);
+            for(const lesson of chronologicalHistory){
+                if(lesson.className!==className)continue;
+                const student=(lesson.students||[]).find(s=>s.name===studentName);
+                if(!student||!Array.isArray(student.tags))continue;
+                stats=advanceSecondChance(stats,student.tags,student.tags.includes('absent'),lesson.secondChance===true,lesson.effortStarsOnly===true);
+            }
+            return stats;
         }
 
         function countNegativeLessons(history, className, studentName) {
@@ -1652,38 +1862,20 @@ const esc = (str) => {
             return count;
         }
 
-        function getLessonMilestones(fullHistory, targetLesson) {
-            const chronologicalHistory = [...fullHistory].sort((a, b) => a.timestamp - b.timestamp);
-            const classHistory = chronologicalHistory.filter(l => l.className === targetLesson.className);
-            
-            let streaks = {};
-            let milestones = [];
-
-            for (let l of classHistory) {
-                let currentLessonMilestones = [];
-                for (let s of l.students) {
-                    if (!streaks[s.name]) streaks[s.name] = 0;
-                    
-                    const isAbsent = s.tags.includes('absent');
-                    const hasNegative = s.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
-                    
-                    let prevStreak = streaks[s.name];
-                    if (hasNegative) {
-                        streaks[s.name] = 0;
-                    } else if (!isAbsent) {
-                        streaks[s.name]++;
-                    }
-                    
-                    if (streaks[s.name] > 0 && streaks[s.name] % 10 === 0 && prevStreak % 10 !== 0) {
-                        currentLessonMilestones.push(`${esc(s.name)} (🔥 ${streaks[s.name]})`);
-                    }
+        function getLessonMilestones(fullHistory,targetLesson){
+            const history=[...fullHistory].filter(l=>l.className===targetLesson.className).sort((a,b)=>a.timestamp-b.timestamp);
+            const states=new Map();
+            for(const lesson of history){
+                const milestones=[];
+                for(const student of lesson.students||[]){
+                    const previous=states.get(student.name)||{};
+                    const next=advanceSecondChance(previous,student.tags,(student.tags||[]).includes('absent'),lesson.secondChance===true,lesson.effortStarsOnly===true);
+                    if(next.trophies>(previous.trophies||0))milestones.push(`${esc(student.name)} (🔥 ${next.streak})`);
+                    states.set(student.name,next);
                 }
-                if (l.id === targetLesson.id) {
-                    milestones = currentLessonMilestones;
-                    break;
-                }
+                if(lesson.id===targetLesson.id)return milestones;
             }
-            return milestones;
+            return [];
         }
 
         function formatStatsText(stars, streak, trophies = 0, thumbs = 0) {
@@ -1699,29 +1891,26 @@ const esc = (str) => {
                 text += (trophies === 1 ? ' 🏆' : ` 🏆${trophies}`);
             }
             if (thumbs > 0) text += ` 👍${thumbs}`;
+            const achievements=achievementText({stars,trophies,thumbs});
+            if(achievements) text += ' '+achievements;
             return text;
         }
 
-        function getSessionStarAndStreakDisplay(student) {
-            let stars = (student.baseStars || 0);
-            let streak = (student.baseStreak || 0);
-            let trophies = (student.baseTrophies || 0);
-            
-            const hasNegative = student.tags.some(t => t !== 'absent' && t !== 'hw_done' && t !== 'bonus_star' && t !== 'thumbs_up');
-            const isAbsent = !student.checkedIn; 
-            
-            if (!isAbsent && !hasNegative) stars++;
-            stars += student.tags.filter(t => t === 'hw_done').length;
-            stars += student.tags.filter(t => t === 'bonus_star').length;
-            
-            if (hasNegative) {
-                streak = 0;
-            } else if (!isAbsent) {
-                streak++;
-                if (streak % 10 === 0) trophies++;
-            }
-            return formatStatsText(stars, streak, trophies, (student.baseThumbs || 0) + student.tags.filter(t => t === 'thumbs_up').length);
+        function getSessionRewardStats(student){
+            return advanceSecondChance({stars:student.baseStars,streak:student.baseStreak,trophies:student.baseTrophies,thumbs:student.baseThumbs,warning:student.baseWarning,recovery:student.baseRecovery},student.tags,!student.checkedIn||student.tags.includes('absent'),student.secondChance!==false,student.effortStarsOnly!==false);
         }
+        function secondChanceBadge(stats){
+            if(!stats.warning)return '';
+            const dots=Array.from({length:5},(_,i)=>`<span class="sc-dot${i<stats.recovery?' filled':''}"></span>`).join('');
+            return `<span class="sc-badge" aria-label="Active warning, ${stats.recovery} of 5 good lessons" title="${stats.recovery}/5 good lessons"><span aria-hidden="true">👎</span><span class="sc-dots" aria-hidden="true">${dots}</span></span>`;
+        }
+        function applySecondChance(card,student){
+            const stats=getSessionRewardStats(student);
+            card.classList.toggle('sc-warning',stats.warning);
+            if(stats.warning)card.insertAdjacentHTML('beforeend',secondChanceBadge(stats));
+        }
+
+        function getSessionStarAndStreakDisplay(student){const {stars,streak,trophies,thumbs}=getSessionRewardStats(student);return formatStatsText(stars,streak,trophies,thumbs);}
 
         document.addEventListener('DOMContentLoaded', () => {
             refreshClassDropdown();
@@ -1821,7 +2010,8 @@ const esc = (str) => {
             const totals={};
             Object.entries(classes).forEach(([name,roster])=>{
                 const names=[...new Set(String(roster||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
-                totals[name]=names.reduce((sum,student)=>sum+calculateAllTimeStats(history,name,student).trophies,0);
+                const pupils=names.map(student=>({name:student,...calculateAllTimeStats(history,name,student)}));
+                totals[name]={score:pupils.reduce((n,p)=>n+p.trophies,0),stars:pupils.reduce((n,p)=>n+p.stars,0),thumbs:pupils.reduce((n,p)=>n+p.thumbs,0),pupils};
             });
             return totals;
         }
@@ -1841,22 +2031,22 @@ const esc = (str) => {
             const classes=Object.keys(getSavedClasses()).sort((a,b)=>a.localeCompare(b,'nl'));
             const selected=new Set(getTrophySelection());
             const counter=document.getElementById('trophy-selection-status');
-            if(counter)counter.textContent=`${[...selected].filter(name=>classes.includes(name)).length} van ${classes.length} klassen geselecteerd`;
+            if(counter)counter.textContent=`${[...selected].filter(name=>classes.includes(name)).length} of ${classes.length} classes selected`;
             const checks=document.getElementById('trophy-class-checks');checks.innerHTML='';
             checks.style.display=trophySelectionHidden?'none':'grid';
-            document.getElementById('trophy-hide-select').textContent=trophySelectionHidden?'Toon selectie':'Verberg selectie';
+            document.getElementById('trophy-hide-select').textContent=trophySelectionHidden?'Show selection':'Hide selection';
             for(const name of classes){
                 const label=document.createElement('label');
                 const input=document.createElement('input');input.type='checkbox';input.checked=selected.has(name);
-                input.setAttribute('aria-label','Vergelijk klas '+name);
+                input.setAttribute('aria-label','Compare class '+name);
                 input.addEventListener('change',event=>setTrophyClassChecked(name,event.currentTarget.checked));
                 const span=document.createElement('span');span.textContent=name;
                 label.append(input,span);checks.appendChild(label);
             }
             const box=document.getElementById('trophy-rankings');box.innerHTML='';
             const totals=classTrophyTotals();
-            const rankings=classes.filter(c=>selected.has(c)).map(c=>({name:c,score:totals[c]||0})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'nl'));
-            if(!rankings.length){const p=document.createElement('p');p.className='board-note';p.textContent='Selecteer hierboven minimaal één klas om de tussenstand te bekijken.';box.appendChild(p);return;}
+            const rankings=classes.filter(c=>selected.has(c)).map(c=>({name:c,...totals[c]})).sort((a,b)=>b.score-a.score||a.name.localeCompare(b.name,'nl'));
+            if(!rankings.length){const p=document.createElement('p');p.className='board-note';p.textContent='Select at least one class to view the leaderboard.';box.appendChild(p);return;}
             const max=Math.max(1,...rankings.map(c=>c.score));
             rankings.forEach((entry,index)=>{
                 const row=document.createElement('div');row.className='rank-row';
@@ -1865,7 +2055,13 @@ const esc = (str) => {
                 const bar=document.createElement('div');bar.className='bar';
                 const fill=document.createElement('div');fill.className='bar-fill';fill.style.width=(entry.score/max*100)+'%';bar.appendChild(fill);
                 const score=document.createElement('div');score.className='rank-score';score.textContent='🏆 '+entry.score;
-                row.append(rank,name,bar,score);box.appendChild(row);
+                row.append(rank,name,bar,score);
+                const summary=document.createElement('div');summary.className='rank-achievements';
+                const counts=new Map();
+                entry.pupils.forEach(p=>highestAchievements(p).forEach(a=>counts.set(a.name,(counts.get(a.name)||0)+1)));
+                const badges=ACHIEVEMENT_GROUPS.flatMap(g=>g.levels.filter(a=>counts.has(a.name)).map(a=>`<span class="rank-award" title="${esc(a.name)}">${a.emoji} ${counts.get(a.name)}</span>`));
+                summary.innerHTML=`<span class="rank-total">⭐ ${entry.stars}</span><span class="rank-total">👍 ${entry.thumbs}</span>${badges.length?badges.join(''):'<span class="board-note">No achievements yet</span>'}`;
+                row.appendChild(summary);box.appendChild(row);
             });
         }
         document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(document.getElementById('trophy-leaderboard').classList.contains('visible'))closeTrophyLeaderboard();else if(document.getElementById('checkin-screen').classList.contains('map-focus'))closeMapFocus();}});
@@ -2149,6 +2345,7 @@ const esc = (str) => {
             document.getElementById('overview-screen').classList.remove('active');
             document.getElementById('period-overview-screen').classList.remove('active');
             document.getElementById('student-overview-screen').classList.remove('active');
+            document.getElementById('student-cards-screen').classList.remove('active');
         }
 
         function showSettingsScreen() {
@@ -2176,6 +2373,248 @@ const esc = (str) => {
             document.getElementById('student-overview-screen').classList.add('active');
             document.getElementById('btn-to-settings').style.display = 'inline-flex';
             populateStudentOverviewClassDropdown();
+        }
+
+
+        const studentCardSelection = new Set();
+
+        function showStudentCardsScreen() {
+            hideAllScreens();
+            document.getElementById('student-cards-screen').classList.add('active');
+            document.getElementById('btn-to-settings').style.display = 'inline-flex';
+            populateStudentCardsClassDropdown();
+        }
+
+        function makeStudentCardKey(className, studentName) {
+            return JSON.stringify([className,studentName]);
+        }
+
+        function parseStudentCardKey(key) {
+            const [className, studentName] = JSON.parse(key);
+            return { className: className || '', studentName: studentName || '' };
+        }
+
+        function getFilteredStudentCardEntries() {
+            const classes = getSavedClasses();
+            const classFilter = document.getElementById('student-cards-class-filter')?.value || '';
+            const searchValue = (document.getElementById('student-cards-search')?.value || '').trim().toLowerCase();
+            const entries = [];
+            Object.keys(classes).sort((a,b)=>a.localeCompare(b,'nl')).forEach(className => {
+                if (classFilter && className !== classFilter) return;
+                const names = String(classes[className] || '').split('\n').map(s => s.trim()).filter(Boolean);
+                names.forEach(studentName => {
+                    if (searchValue && !studentName.toLowerCase().includes(searchValue) && !className.toLowerCase().includes(searchValue)) return;
+                    entries.push({ className, studentName, key: makeStudentCardKey(className, studentName) });
+                });
+            });
+            return entries;
+        }
+
+        function populateStudentCardsClassDropdown() {
+            const select = document.getElementById('student-cards-class-filter');
+            const classes = getSavedClasses();
+            const previous = select.value;
+            select.innerHTML = '<option value="">All Classes</option>';
+            Object.keys(classes).sort((a,b)=>a.localeCompare(b,'nl')).forEach(className => {
+                select.innerHTML += `<option value="${esc(className)}">${esc(className)}</option>`;
+            });
+            if (previous && classes[previous] !== undefined) {
+                select.value = previous;
+            } else if (!previous && activeClassName && classes[activeClassName] !== undefined) {
+                select.value = activeClassName;
+            }
+            renderStudentCardList();
+        }
+
+        function updateStudentCardCount() {
+            const total = studentCardSelection.size;
+            const count = document.getElementById('student-cards-count');
+            if (count) count.textContent = `${total} selected`;
+        }
+
+        function toggleStudentCardSelection(key, checked) {
+            key = decodeURIComponent(String(key || ''));
+            if (checked) studentCardSelection.add(key);
+            else studentCardSelection.delete(key);
+            updateStudentCardCount();
+        }
+
+        function selectVisibleStudentCards(checked) {
+            const entries = getFilteredStudentCardEntries();
+            entries.forEach(entry => {
+                if (checked) studentCardSelection.add(entry.key);
+                else studentCardSelection.delete(entry.key);
+            });
+            renderStudentCardList();
+        }
+
+        function clearAllStudentCardSelections() {
+            studentCardSelection.clear();
+            renderStudentCardList();
+        }
+
+        function renderStudentCardList() {
+            const list = document.getElementById('student-cards-list');
+            const history = getSavedHistory();
+            const entries = getFilteredStudentCardEntries();
+            updateStudentCardCount();
+            if (!entries.length) {
+                list.innerHTML = '<div class="student-card-empty">No students match the current filter.</div>';
+                return;
+            }
+            list.innerHTML = entries.map(entry => {
+                const stats = calculateAllTimeStats(history, entry.className, entry.studentName);
+                const awards = highestAchievements(stats).map(a => `<span class="student-card-mini-badge" title="${esc(a.name)}">${a.emoji}</span>`).join('');
+                const progress = stats.streak % 10;
+                return `<div class="student-card-row">
+                    <label>
+                        <input type="checkbox" ${studentCardSelection.has(entry.key) ? 'checked' : ''} data-key="${encodeURIComponent(entry.key)}" onchange="toggleStudentCardSelection(this.dataset.key, this.checked)">
+                        <span class="student-card-row-main">
+                            <span class="student-card-row-name">${esc(entry.studentName)}</span>
+                            <span class="student-card-row-class">${esc(entry.className)} · Current streak: 🔥 ${progress}/10</span>
+                        </span>
+                    </label>
+                    <div class="student-card-row-stats">
+                        <span class="student-card-mini-badge">🏆 ${stats.trophies}</span>
+                        <span class="student-card-mini-badge">⭐ ${stats.stars}</span>
+                        <span class="student-card-mini-badge">👍 ${stats.thumbs}</span>
+                        ${awards || '<span class="student-card-status">No achievement yet</span>'}
+                    </div>
+                </div>`;
+            }).join('');
+            updateStudentCardCount();
+        }
+
+        function getStudentCardSummary(stats) {
+            if (stats.trophies >= 6) return 'Outstanding progress in English this year!';
+            if (stats.trophies >= 3) return 'Fantastic progress and a strong positive attitude!';
+            if (stats.stars >= 50 || stats.thumbs >= 50) return 'A great contribution in class. Keep it up!';
+            if ((stats.streak % 10) >= 5) return 'A strong streak is in progress. Well done!';
+            return 'Keep up the good work in English!';
+        }
+
+        function getStudentCardPrintData(className, studentName) {
+            const history = getSavedHistory();
+            const lessons = history.filter(lesson => lesson.className === className && Array.isArray(lesson.students) && lesson.students.some(s => s.name === studentName))
+                .sort((a,b) => (b.timestamp || 0) - (a.timestamp || 0));
+            const stats = calculateAllTimeStats(history, className, studentName);
+            const achievements = ACHIEVEMENT_GROUPS.flatMap(g => g.levels.filter(a => (Number(stats[g.key]) || 0) >= a.min).map(a => ({...a,key:g.key})));
+            const currentProgress = stats.streak % 10;
+            const nextTrophyIn = currentProgress === 0 ? 10 : 10 - currentProgress;
+            const recentDates = lessons.slice(0, 3).map(l => l.date || '').filter(Boolean);
+            return {
+                className,
+                studentName,
+                stats,
+                achievements,
+                lessonsCount: lessons.length,
+                currentProgress,
+                nextTrophyIn,
+                recentDates,
+                summary: getStudentCardSummary(stats),
+                generatedOn: new Date().toLocaleDateString('en-GB')
+            };
+        }
+
+        // Offline A4 PDF generator: high-resolution pages, no network or data upload.
+        function studentCardPdfSelection(){
+            const classes=getSavedClasses();
+            return [...studentCardSelection].map(parseStudentCardKey).filter(({className,studentName})=>
+                Object.prototype.hasOwnProperty.call(classes,className)&&String(classes[className]).split('\n').map(s=>s.trim()).includes(studentName))
+                .sort((a,b)=>a.className.localeCompare(b.className,'nl')||a.studentName.localeCompare(b.studentName,'nl'));
+        }
+        function renderStudentCardPdfPage(cards){
+            const W=595.28,H=841.89,scale=4;
+            const canvas=document.createElement('canvas');canvas.width=Math.round(W*scale);canvas.height=Math.round(H*scale);
+            const c=canvas.getContext('2d');c.scale(canvas.width/W,canvas.height/H);c.fillStyle='#fff';c.fillRect(0,0,W,H);
+            const ink='#182638',muted='#46566a',accent='#245f78',line='#ccd6df';
+            const font=(size,bold=false)=>`${bold?'700':'400'} ${size}px Arial, "Segoe UI Emoji", "Noto Color Emoji", sans-serif`;
+            function txt(s,x,y,size=9,bold=false,color=ink,align='left',max=999){
+                c.font=font(size,bold);while(c.measureText(String(s)).width>max&&size>6){size-=.25;c.font=font(size,bold);}
+                c.fillStyle=color;c.textAlign=align;c.textBaseline='alphabetic';c.fillText(String(s),x,y,max);
+            }
+            function rect(x,y,w,h,r=0,fill=null,stroke=null){c.beginPath();c.roundRect(x,y,w,h,r);if(fill){c.fillStyle=fill;c.fill();}if(stroke){c.strokeStyle=stroke;c.lineWidth=.65;c.stroke();}}
+            function rule(x,y,w){c.strokeStyle=line;c.lineWidth=.55;c.beginPath();c.moveTo(x,y);c.lineTo(x+w,y);c.stroke();}
+            const margin=23,gap=12,cw=(W-margin*2-gap)/2,ch=(H-margin*2-gap)/2;
+            cards.forEach((d,i)=>{
+                c.save();c.translate(margin+(i%2)*(cw+gap),margin+Math.floor(i/2)*(ch+gap));
+                rect(0,0,cw,ch,9,'#ffffff','#a6b9c9');
+                const band=c.createLinearGradient(0,0,cw,0);band.addColorStop(0,'#1e647d');band.addColorStop(.55,'#56a3bd');band.addColorStop(1,'#c7a45d');rect(0,0,cw,4,2,band);
+                const p=12,inner=cw-24;
+                txt('CHECK-IN  /  ENGLISH',p,20,8.5,true,accent);txt('STUDENT CARD',cw-p,20,8,true,muted,'right');
+                txt(d.studentName,p,43,19,true,ink,'left',inner);
+                txt(`Class: ${d.className}  •  Date: ${d.generatedOn}`,p,57,9,false,muted,'left',inner);
+                const statWidth=(inner-10)/3;
+                [{emoji:'🏆',label:'Trophies',n:d.stats.trophies,color:'#a16b15'},{emoji:'⭐',label:'Stars',n:d.stats.stars,color:'#a16b15'},{emoji:'👍',label:'Thumbs up',n:d.stats.thumbs,color:'#18765d'}].forEach((s,j)=>{
+                    const x=p+j*(statWidth+5);rect(x,68,statWidth,55,6,null,line);txt(s.emoji,x+statWidth/2,85,14,false,ink,'center');txt(s.n,x+statWidth/2,105,19,true,s.color,'center');txt(s.label,x+statWidth/2,116,8.3,true,muted,'center');
+                });
+                txt('🔥  Trophy streak',p,139,10,true);txt(`${d.currentProgress}/10`,cw-p,139,12,true,accent,'right');
+                const dotW=(inner-9*3)/10;
+                for(let j=0;j<10;j++)rect(p+j*(dotW+3),146,dotW,7,2,j<d.currentProgress?'#4b967f':'#ffffff',j<d.currentProgress?'#4b967f':'#9dafba');
+                txt(`${d.nextTrophyIn} more good ${d.nextTrophyIn===1?'lesson':'lessons'} for the next trophy.`,p,166,9,false,muted);
+                rule(p,174,inner);
+                txt('Achievements',p,187,10,true,accent);
+                const achieved=d.achievements.slice().sort((a,b)=>['trophies','stars','thumbs'].indexOf(a.key)-['trophies','stars','thumbs'].indexOf(b.key)||a.min-b.min);
+                if(!achieved.length)txt('Your achievements will appear here.',p,210,9,false,muted);
+                const cell=(inner-10*2)/11;
+                achieved.forEach((a,j)=>{
+                    const x=p+j*(cell+2);
+                    rect(x,195,cell,27,4,null,line);
+                    txt(a.emoji,x+cell/2,214,15,false,ink,'center',cell-1);
+                });
+                rule(p,231,inner);
+                txt('LEGEND',p,244,10,true,accent);
+                const base=[['🏆','Trophy: 10 good lessons in one streak.'],['⭐','Star: good effort, homework or bonus.'],['👍','Thumbs up: Great work.'],['🔥','Streak: progress to the next trophy.']];
+                base.forEach(([e,s],j)=>{txt(e,p,257+j*11,9);txt(s,p+15,257+j*11,9,false,ink,'left',inner-15);});
+                const groups=['trophies','stars','thumbs'].map(k=>ACHIEVEMENT_GROUPS.find(g=>g.key===k));
+                const labels=['Trophies','Stars','Thumbs up'];
+                const colW=inner/3;
+                groups.forEach((g,j)=>{
+                    const x=p+j*colW;txt(labels[j],x,306,9,true,accent);
+                    g.levels.forEach((a,k)=>{txt(a.emoji,x,318+k*12,10);txt(`${a.min} ${labels[j].toLowerCase()}`,x+17,318+k*12,8.4,false,ink,'left',colW-20);});
+                });
+                rule(p,365,inner);
+                txt(`${d.lessonsCount} ${d.lessonsCount===1?'lesson':'lessons'} recorded`,p,379,8.5,false,muted);txt('Keep it up!',cw-p,379,9,true,accent,'right');
+                c.restore();
+            });
+            return canvas;
+        }
+        function makeStudentCardsPdf(data){
+            const enc=new TextEncoder(),parts=[],offsets=[0];let pos=0;
+            const add=v=>{const b=typeof v==='string'?enc.encode(v):v;parts.push(b);pos+=b.length;};
+            const obj=(n,body)=>{offsets[n]=pos;add(`${n} 0 obj\n`);body();add('\nendobj\n');};
+            const pages=Math.ceil(data.length/4),ids=Array.from({length:pages},(_,i)=>3+i*3);
+            add('%PDF-1.4\n%');add(new Uint8Array([226,227,207,211,10]));
+            obj(1,()=>add('<< /Type /Catalog /Pages 2 0 R >>'));
+            obj(2,()=>add(`<< /Type /Pages /Count ${pages} /Kids [${ids.map(id=>`${id} 0 R`).join(' ')}] >>`));
+            ids.forEach((id,i)=>{
+                const canvas=renderStudentCardPdfPage(data.slice(i*4,i*4+4));
+                const binary=atob(canvas.toDataURL('image/jpeg',.97).split(',')[1]);
+                const jpeg=Uint8Array.from(binary,ch=>ch.charCodeAt(0));
+                obj(id,()=>add(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ${id+1} 0 R >> >> /Contents ${id+2} 0 R >>`));
+                obj(id+1,()=>{add(`<< /Type /XObject /Subtype /Image /Width ${canvas.width} /Height ${canvas.height} /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ${jpeg.length} >>\nstream\n`);add(jpeg);add('\nendstream');});
+                const command='q\n595.28 0 0 841.89 0 0 cm\n/Im0 Do\nQ\n';
+                obj(id+2,()=>add(`<< /Length ${enc.encode(command).length} >>\nstream\n${command}endstream`));
+                canvas.width=canvas.height=1;
+            });
+            const xref=pos;add(`xref\n0 ${offsets.length}\n0000000000 65535 f \n`);for(let n=1;n<offsets.length;n++)add(`${String(offsets[n]).padStart(10,'0')} 00000 n \n`);
+            add(`trailer\n<< /Size ${offsets.length} /Root 1 0 R >>\nstartxref\n${xref}\n%%EOF\n`);
+            return new Blob(parts,{type:'application/pdf'});
+        }
+        async function printSelectedStudentCards(preview=false){
+            const selected=studentCardPdfSelection();
+            if(!selected.length){showAlertModal('Student Cards','Please select at least one current student first.');return;}
+            const buttons=[...document.querySelectorAll('[data-card-pdf]')];buttons.forEach(b=>b.disabled=true);
+            const view=preview?window.open('','_blank'):null;
+            if(preview&&!view){buttons.forEach(b=>b.disabled=false);showAlertModal('Pop-up blocked','Use Download PDF instead.');return;}
+            try{
+                if(document.fonts?.ready)await document.fonts.ready;
+                const data=selected.map(s=>getStudentCardPrintData(s.className,s.studentName));
+                const pdf=makeStudentCardsPdf(data),url=URL.createObjectURL(pdf);
+                if(view){view.location.href=url;}
+                else{const a=document.createElement('a');a.href=url;a.download=`Check-In_Student_Cards_${new Date().toISOString().slice(0,10)}.pdf`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}
+            }catch(err){console.error(err);if(view)view.close();showAlertModal('PDF error','The PDF could not be generated. Please try selecting fewer cards.');}
+            finally{buttons.forEach(b=>b.disabled=false);}
         }
 
         function populateStudentOverviewClassDropdown() {
@@ -2279,7 +2718,7 @@ const esc = (str) => {
                 <div><b>${absentCount}</b><span>Times absent</span></div>
                 <div><b>${[...counts.values()].reduce((a,b)=>a+b,0)}</b><span>Total remarks</span></div>
               </div>
-              <div class="student-summary-label">All recorded remarks (by type) — 👍 ${counts.get('thumbs_up') || 0} completed tasks</div>
+              <div class="student-summary-label">All recorded remarks (by type) — 👍 ${counts.get('thumbs_up') || 0} thumbs up</div>
               <div class="student-remarks-grid">${remarks}</div>
               <details class="student-history-details">
                 <summary>📋 View full lesson history (${studentLessons.length} lessons)</summary>
@@ -2317,7 +2756,9 @@ const esc = (str) => {
                     baseStars: stats.stars,
                     baseStreak: stats.streak,
                     baseTrophies: stats.trophies,
-                    baseThumbs: stats.thumbs
+                    baseThumbs: stats.thumbs,
+                    baseWarning: stats.warning,
+                    baseRecovery: stats.recovery
                 };
             });
 
@@ -2406,14 +2847,9 @@ const esc = (str) => {
         }
         function formatSeatingBadges(student){
             // Preserve all totals while giving trophies a dedicated visible badge.
-            const text=getSessionStarAndStreakDisplay(student);
-            const patterns=[['🏆','trophy'],['⭐','stars'],['🔥','streak'],['👍','thumbs']];
-            return patterns.map(([symbol,type])=>{
-                const match=text.match(new RegExp(symbol+'\\s*(\\d+)?','u'));
-                if(!match)return '';
-                const amount=match[1]||'1';
-                return `<span class="seat-badge ${type}">${symbol}${amount}</span>`;
-            }).join('') || (student.checkedIn?'✓':'');
+            const stats=getSessionRewardStats(student);
+            const patterns=[['🏆','trophy',stats.trophies],['⭐','stars',stats.stars],['🔥','streak',stats.streak%10],['👍','thumbs',stats.thumbs]];
+            return (patterns.map(([symbol,type,amount])=>amount?`<span class="seat-badge ${type}">${symbol}${amount}</span>`:'').join('')+achievementBadges(stats)) || (student.checkedIn?'✓':'');
         }
         function defaultSeatPositions(count) {
             const anchors=getTabletopSeats(getClassroomType(),false);
@@ -2427,6 +2863,37 @@ const esc = (str) => {
                 if(distance<best){best=distance;nearest=i;}
             });
             return nearest;
+        }
+        function applyStoredFixedSeats(order,names,count){
+            const result=Array(count).fill(null);
+            const rules=getRulesForClass(activeClassName);
+            const roster=new Set(names);
+            const pinnedNames=new Set(),pinnedSlots=new Set();
+            for(const [name,value] of Object.entries(rules.fixed||{})){
+                const slot=Number(value);
+                if(!roster.has(name)||!Number.isInteger(slot)||slot<0||slot>=count)continue;
+                if(pinnedSlots.has(slot))continue;
+                result[slot]=name;pinnedSlots.add(slot);pinnedNames.add(name);
+            }
+            // Preserve the other pupils at their existing desks wherever possible.
+            const placed=new Set(pinnedNames), displaced=[];
+            for(let i=0;i<Math.min(count,order.length);i++){
+                const name=order[i];
+                if(typeof name!=='string'||!roster.has(name)||placed.has(name))continue;
+                if(result[i]===null&&!(rules.emptySeats||[]).includes(i)){
+                    result[i]=name;placed.add(name);
+                }else displaced.push(name);
+            }
+            for(const name of names)if(!placed.has(name)&&!displaced.includes(name))displaced.push(name);
+            for(let i=0;i<count;i++){
+                if(result[i]!==null||(rules.emptySeats||[]).includes(i))continue;
+                while(displaced.length){
+                    const name=displaced.shift();
+                    if(placed.has(name))continue;
+                    result[i]=name;placed.add(name);break;
+                }
+            }
+            return result;
         }
         function ensurePlanState(){
             const count=Math.max(SEAT_COUNT,currentStudentsData.length);
@@ -2447,7 +2914,10 @@ const esc = (str) => {
                 if(free<0)break;
                 next[free]=name;seen.add(name);
             }
-            seatingOrder=next;
+            const fixedRules=getRulesForClass(activeClassName).fixed;
+            seatingOrder=Object.keys(fixedRules||{}).length
+                ?applyStoredFixedSeats(next,names,count)
+                :next;
             seatingPositions=getSeatAnchors();
         }
         function loadSeatingPlan(){
@@ -2647,7 +3117,7 @@ const esc = (str) => {
                 showAlertModal('Geen geldige indeling','Met de huidige vaste plekken, lege tafels en combinaties is geen geldige indeling gevonden. Controleer ook of er voldoende plaatsen overblijven. De bestaande indeling is niet gewijzigd.');
                 return;
             }
-            seatingOrder=candidate;
+            seatingOrder=applyStoredFixedSeats(candidate,names,count);
             ensurePlanState();
             isSeatingPlan=true;
             document.getElementById('seating-toggle').checked=true;
@@ -2844,6 +3314,11 @@ const esc = (str) => {
                     classroom:rulesDraft.classroom==='neutral'?'neutral':'m13'
                 }};
                 localStorage.setItem(PLAN_STORAGE,JSON.stringify(plans));
+                if(activeClassName===rulesEditingClass && currentStudentsData.length){
+                    ensurePlanState();
+                    saveSeatingPlan();
+                    if(isSeatingPlan)renderCheckInGrid();
+                }
                 document.getElementById('rules-save-status').textContent='✓ Alles opgeslagen voor '+rulesEditingClass;
                 if(notify)showAlertModal('Opgeslagen','Alle zitplaatsinstellingen zijn opgeslagen voor '+rulesEditingClass+'.');
                 return true;
@@ -2868,14 +3343,40 @@ const esc = (str) => {
 
         // The visual tier follows trophies already earned (including the current lesson
         // when it completes a ten-lesson streak). Existing trophy counts are untouched.
-        const TROPHY_MATERIALS=['','copper','silver','gold','emerald','sapphire','ruby','amethyst','diamond','tourmaline','pearl'];
-        const TROPHY_LEGEND_NAMES=['','Koper','Zilver','Goud','Smaragd','Saffier','Robijn','Amethist','Diamant','Toermalijn','Parelmoer'];
+        const TROPHY_TIERS=[
+            {min:1,material:'bronze',name:'Bronze',range:'1 trophy'},
+            {min:2,material:'silver',name:'Silver',range:'2 trophies'},
+            {min:3,material:'gold',name:'Gold',range:'3 trophies'},
+            {min:4,material:'diamond',name:'Diamond',range:'4 trophies'},
+            {min:5,material:'pearl',name:'Mother of Pearl',range:'5 trophies'},
+            {min:6,material:'emerald',name:'Emerald',range:'6+ trophies'}
+        ];
+        function getTrophyTier(count){return [...TROPHY_TIERS].reverse().find(t=>count>=t.min);}
+        const ACHIEVEMENT_GROUPS=[
+            {key:'thumbs',heading:'👍 Thumbs Up Achievements',unit:'thumbs-up',levels:[
+                {min:10,emoji:'🥉',name:'Bronze Medal'},{min:25,emoji:'🥈',name:'Silver Medal'},
+                {min:50,emoji:'🥇',name:'Gold Medal'},{min:100,emoji:'💯',name:'Master Medal'}]},
+            {key:'stars',heading:'⭐ Star Achievements',unit:'stars',levels:[
+                {min:10,emoji:'🌟',name:'Rising Star'},{min:25,emoji:'💫',name:'Super Star'},
+                {min:50,emoji:'🌠',name:'Star Master'},{min:100,emoji:'🌌',name:'Star Legend'}]},
+            {key:'trophies',heading:'🏆 Trophy Achievements',unit:'trophies',levels:[
+                {min:3,emoji:'💎',name:'Diamond Champion'},{min:5,emoji:'👑',name:'Royal Champion'},
+                {min:6,emoji:'🐐',name:'GOAT – Greatest of All Time'}]}
+        ];
+        function highestAchievements(stats){return ACHIEVEMENT_GROUPS.flatMap(g=>{
+            const level=[...g.levels].reverse().find(l=>(Number(stats[g.key])||0)>=l.min);
+            return level?[{...level,key:g.key}]:[];
+        });}
+        function newlyEarnedAchievements(before,after){return ACHIEVEMENT_GROUPS.flatMap(g=>g.levels.filter(l=>(Number(before[g.key])||0)<l.min&&(Number(after[g.key])||0)>=l.min).map(l=>({...l,key:g.key})));}
+        function achievementText(stats){return highestAchievements(stats).map(a=>a.emoji).join(' ');}
+        function achievementBadges(stats){return highestAchievements(stats).map(a=>`<span class="seat-badge achievement-badge" title="${esc(a.name)}" aria-label="${esc(a.name)}">${a.emoji}</span>`).join('');}
+
         let trophyLegendReturnFocus=null;
         function renderTrophyLegend(){
             const grid=document.getElementById('trophy-legend-grid');
             if(!grid || grid.childElementCount)return;
-            for(let count=1;count<=10;count++){
-                const material=TROPHY_MATERIALS[count];
+            for(const tier of TROPHY_TIERS){
+                const count=tier.min,material=tier.material;
                 const item=document.createElement('div');item.className='legend-item';
                 const sample=document.createElement('div');sample.className='legend-sample student-board-card trophy-material '+material;
                 sample.setAttribute('aria-hidden','true');
@@ -2886,10 +3387,12 @@ const esc = (str) => {
                     const spark=document.createElement('span');spark.className='material-sparkle';spark.textContent='✦';sample.appendChild(spark);
                 }
                 const caption=document.createElement('div');caption.className='legend-caption';
-                caption.textContent=TROPHY_LEGEND_NAMES[count];
-                const small=document.createElement('span');small.className='legend-count';small.textContent=count===10?'10 of meer bekers':count+(count===1?' beker':' bekers');
+                caption.textContent=tier.name;
+                const small=document.createElement('span');small.className='legend-count';small.textContent=tier.range;
                 caption.appendChild(small);item.append(sample,caption);grid.appendChild(item);
             }
+            const achievements=document.getElementById('achievement-legend');
+            achievements.innerHTML=ACHIEVEMENT_GROUPS.map(g=>`<section class="achievement-legend-group"><h3>${g.heading}</h3>${g.levels.map(l=>`<div class="achievement-legend-row"><span class="achievement-emoji">${l.emoji}</span><span>${l.name}</span><strong>${l.min} ${g.unit}</strong></div>`).join('')}</section>`).join('');
         }
         function openTrophyLegend(){
             renderTrophyLegend();
@@ -2912,20 +3415,12 @@ const esc = (str) => {
             }
         },true);
 
-        function getDisplayedTrophies(student){
-            let trophies=Number(student.baseTrophies)||0;
-            const tags=Array.isArray(student.tags)?student.tags:[];
-            const negative=tags.some(t=>t!=='absent'&&t!=='hw_done'&&t!=='bonus_star'&&t!=='thumbs_up');
-            if(student.checkedIn&&!negative){
-                const nextStreak=(Number(student.baseStreak)||0)+1;
-                if(nextStreak%10===0)trophies++;
-            }
-            return Math.max(0,trophies);
-        }
+        function getDisplayedTrophies(student){return getSessionRewardStats(student).trophies;}
+
         function applyTrophyMaterial(card,student){
             const trophies=getDisplayedTrophies(student);
             if(trophies<1)return;
-            const material=TROPHY_MATERIALS[Math.min(trophies,10)];
+            const material=getTrophyTier(trophies).material;
             card.classList.add('trophy-material',material);
             // Names never contain material labels; only the real trophy count appears.
             if(material==='diamond'){
@@ -2940,6 +3435,7 @@ const esc = (str) => {
             card.onclick=()=>{if(!planEditing)toggleCheckIn(index);};
             card.innerHTML=`<div class="s-name">${esc(student.name)}${getSessionStarAndStreakDisplay(student)}</div><div class="s-status">${student.checkedIn?'<div class="check-icon">✓</div>':'Click to check in'}</div>`;
             applyTrophyMaterial(card,student);
+            applySecondChance(card,student);
             return card;
         }
 
@@ -2968,6 +3464,10 @@ const esc = (str) => {
             document.getElementById('seating-plan-instruction').style.display=(isSeatingPlan&&!planEditing)?'block':'none';
             if(!isSeatingPlan){
                 container.className='checkin-grid';
+                const cols=window.innerWidth<=1050?5:6;
+                const rows=Math.max(1,Math.ceil(currentStudentsData.length/cols));
+                container.style.setProperty('--checkin-cols',cols);
+                container.style.setProperty('--checkin-rows',rows);
                 currentStudentsData.forEach((student,i)=>container.appendChild(createStudentCard(student,i)));
                 return;
             }
@@ -2996,6 +3496,7 @@ const esc = (str) => {
                     card.classList.add('seating-name-card');
                     card.innerHTML=`<div class="s-name">${esc(student.name)}</div><div class="s-status">${presenting?formatSeatingBadges(student):(getSessionStarAndStreakDisplay(student)||(student.checkedIn?'✓':'Tap'))}</div>`;
                     applyTrophyMaterial(card,student);
+                    applySecondChance(card,student);
                     card.title=student.name+(student.checkedIn?' — aanwezig':' — nog niet ingecheckt');
                     seat.appendChild(card);
                 }else{
@@ -3124,16 +3625,7 @@ const esc = (str) => {
                     totalStars += s.tags.filter(t => t === 'bonus_star').length;
                 }
 
-                let effectiveStreak = s.baseStreak || 0;
-                let studentTrophies = s.baseTrophies || 0;
-                if (hasNegative) {
-                    effectiveStreak = 0;
-                } else if (!isAbsent) {
-                    effectiveStreak++;
-                    if (effectiveStreak % 10 === 0) studentTrophies++;
-                }
-                
-                totalTrophies += studentTrophies;
+                totalTrophies += getSessionRewardStats(s).trophies;
             });
 
             const starsText = document.getElementById('class-stars-text');
@@ -3422,11 +3914,73 @@ const esc = (str) => {
             renderMgmtGrid();
         }
 
+        let behaviourPopupIndex=null;
+        let behaviourPopupPreviousFocus=null;
+        function openBehaviourPopup(index){
+            if(!Number.isInteger(index)||!currentStudentsData[index])return;
+            behaviourPopupIndex=index;
+            behaviourPopupPreviousFocus=document.activeElement;
+            const modal=document.getElementById('behaviour-popup');
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden','false');
+            renderBehaviourPopup();
+            const close=modal.querySelector('.behaviour-popup-close');
+            if(close)close.focus();
+        }
+        function renderBehaviourPopup(){
+            const index=behaviourPopupIndex;
+            if(index===null||!currentStudentsData[index]){closeBehaviourPopup();return;}
+            const student=currentStudentsData[index];
+            document.getElementById('behaviour-popup-title').textContent=student.name;
+            document.getElementById('behaviour-popup-status').textContent='Klik op een gedraging om die aan of uit te vinken. Wijzigingen worden direct bijgewerkt.';
+            const wrap=document.getElementById('behaviour-popup-tags');
+            wrap.innerHTML='';
+            const options=[...availableTags.filter(tag => tag.id !== 'hw_done'),{id:'absent',label:'Absent',color:'#dc2626'}];
+            options.forEach(tag=>{
+                const count=student.tags.filter(t=>t===tag.id).length;
+                const button=document.createElement('button');
+                button.type='button';button.className='behaviour-popup-option';
+                button.dataset.active=count>0?'true':'false';
+                button.setAttribute('aria-pressed',String(count>0));
+                const name=document.createElement('span');name.textContent=tag.label;
+                const check=document.createElement('span');check.className='mark';check.setAttribute('aria-hidden','true');check.textContent=count?'✓':'';
+                button.append(name,check);
+                button.onclick=()=>{
+                    // Attendance uses its existing handler to keep checkedIn in sync.
+                    if(tag.id==='absent')toggleAbsentStatus(index);
+                    else toggleStudentTag(index,tag.id);
+                    renderBehaviourPopup();
+                };
+                wrap.appendChild(button);
+            });
+        }
+        function closeBehaviourPopup(){
+            const modal=document.getElementById('behaviour-popup');
+            modal.classList.remove('active');modal.setAttribute('aria-hidden','true');
+            behaviourPopupIndex=null;
+            if(behaviourPopupPreviousFocus?.isConnected)behaviourPopupPreviousFocus.focus();
+            behaviourPopupPreviousFocus=null;
+        }
+        document.addEventListener('keydown',e=>{
+            if(e.key==='Escape'&&document.getElementById('behaviour-popup')?.classList.contains('active')){
+                e.stopImmediatePropagation();closeBehaviourPopup();
+            }
+        },true);
         function toggleCardExpansion(index) {
             if (expandedCards.has(index)) expandedCards.delete(index);
             else expandedCards.add(index);
             renderMgmtGrid();
         }
+
+        let checkinLayoutWidth = window.innerWidth;
+        window.addEventListener('resize', () => {
+            const w=window.innerWidth;
+            if ((w<=1050)!==(checkinLayoutWidth<=1050)) {
+                checkinLayoutWidth=w;
+                if(document.getElementById('checkin-screen').classList.contains('active'))renderCheckInGrid();
+                if(document.getElementById('mgmt-screen').classList.contains('active'))renderMgmtGrid();
+            } else checkinLayoutWidth=w;
+        });
 
         function renderMgmtGrid() {
             const container = document.getElementById('mgmt-grid-container');
@@ -3435,16 +3989,20 @@ const esc = (str) => {
             const absentCount = currentStudentsData.length - presentCount;
             const attendance = document.getElementById('mgmt-attendance-status');
             if (attendance) attendance.innerHTML = `<span class="present">✅ Present: ${presentCount}</span><span class="absent">❌ Absent: ${absentCount}</span><span class="total">Total: ${currentStudentsData.length}</span>`;
-            container.classList.toggle('mgmt-has-extra-rows', currentStudentsData.length > 30);
+            const cols=window.innerWidth<=1050?5:6;
+            const rows=Math.max(1,Math.ceil(currentStudentsData.length/cols));
+            container.style.setProperty('--mgmt-cols',cols);
+            container.style.setProperty('--mgmt-rows',rows);
+            container.classList.toggle('mgmt-has-extra-rows', rows>5);
 
             currentStudentsData.forEach((student, index) => {
                 const isAbsent = student.tags.includes('absent');
                 const card = document.createElement('div');
-                card.className = `student-mgmt-card ${isAbsent ? 'absent-card' : ''} ${starTimeouts.has(index) ? 'star-timeout' : ''}`;
+                card.className = `student-mgmt-card ${isAbsent ? 'absent-card' : ''} ${starTimeouts.has(index) ? 'star-timeout' : ''} ${getSessionRewardStats(student).warning?'sc-warning':''}`;
 
-                // Maak de hele kaart klikbaar
+                // Klik op de tegel opent een ruim gedragsoverzicht
                 card.style.cursor = 'pointer';
-                card.onclick = () => toggleCardExpansion(index);
+                card.onclick = () => openBehaviourPopup(index);
 
                 let badgesHTML = '';
                 if (isAbsent) badgesHTML += `<span class="tag-badge absent">Absent</span>`;
@@ -3455,33 +4013,17 @@ const esc = (str) => {
                 if (bonusCount) badgesHTML += `<span class="tag-badge" style="background-color:#b45309">⭐ Bonus ×${bonusCount}</span>`;
                 if (thumbCount) badgesHTML += `<span class="tag-badge" style="background-color:#15803d">👍 ×${thumbCount}</span>`;
                 student.tags.forEach(tagId => {
-                    if (tagId !== 'absent' && tagId !== 'bonus_star' && tagId !== 'thumbs_up') {
+                    if (tagId !== 'absent' && tagId !== 'bonus_star' && tagId !== 'thumbs_up' && tagId !== 'hw_done') {
                         const tagObj = availableTags.find(t => t.id === tagId);
                         if (tagObj) badgesHTML += `<span class="tag-badge" style="background-color: ${tagObj.color};">${esc(tagObj.label)}</span>`;
                     }
                 });
 
-                let tagsSelectorHTML = '';
-                availableTags.forEach(tagObj => {
-                    // Tel hoe vaak de tag is toegevoegd (voor meerdere stars)
-                    const count = student.tags.filter(t => t === tagObj.id).length;
-                    const isActive = count > 0;
-                    tagsSelectorHTML += `
-                        <button class="tag-toggle-btn ${isActive ? 'active' : ''}"
-                                style="${isActive ? `background-color: ${tagObj.color}; border-color:${tagObj.color};` : ''}"
-                                onclick="event.stopPropagation(); toggleStudentTag(${index}, '${tagObj.id}')">
-                            ${esc(tagObj.label)} ${tagObj.id === 'thumbs_up' ? `(${count})` : (count > 1 ? `(${count})` : '')}
-                        </button>
-                    `;
-                });
-
-                const isExpanded = expandedCards.has(index);
-
                 card.innerHTML = `
                     <div>
                         <div class="mgmt-header" style="margin-bottom: 0.5rem; border-bottom: none; padding-bottom: 0;">
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <button type="button" class="mgmt-name timeout-name" aria-pressed="${starTimeouts.has(index)}" title="Click to ${starTimeouts.has(index) ? 'remove time-out' : 'give a time-out'}" onclick="toggleStarTimeout(${index}, event)">${esc(student.name)}${getSessionStarAndStreakDisplay(student)}${starTimeouts.has(index) ? ' ⏸' : ''}<span class="timeout-countdown" data-timeout-index="${index}">${starTimeouts.has(index) ? `⏳ ${Math.ceil(starTimeouts.get(index))}s` : ''}</span></button>
+                                <button type="button" class="mgmt-name timeout-name" aria-pressed="${starTimeouts.has(index)}" title="Click to ${starTimeouts.has(index) ? 'remove time-out' : 'give a time-out'}" onclick="toggleStarTimeout(${index}, event)">${esc(student.name)}${getSessionStarAndStreakDisplay(student)}${secondChanceBadge(getSessionRewardStats(student))}${starTimeouts.has(index) ? ' ⏸' : ''}<span class="timeout-countdown" data-timeout-index="${index}">${starTimeouts.has(index) ? `⏳ ${Math.ceil(starTimeouts.get(index))}s` : ''}</span></button>
                                 <div class="mgmt-reward-controls">
                                     <button type="button" class="btn btn-warning btn-sm" onclick="addQuickStar(${index}, event)" title="Give a bonus star">⭐+</button>
                                     <button type="button" class="btn btn-secondary btn-sm" ${student.tags.includes('bonus_star') ? '' : 'disabled'} onclick="removeQuickReward(${index}, 'bonus_star', event)" title="Undo one bonus star">⭐−</button>
@@ -3496,10 +4038,6 @@ const esc = (str) => {
                         <div class="badges-container" style="margin-bottom: 0;">${badgesHTML}</div>
                     </div>
 
-                    <div style="margin-top: 0.8rem; display: ${isExpanded ? 'block' : 'none'}; border-top: 1px solid rgba(255,255,255,0.1); padding-top: 0.8rem;">
-                        <div style="font-size: 0.8rem; color: #94a3b8; margin-bottom: 0.4rem;">Select behaviour/details:</div>
-                        <div class="tags-selector">${tagsSelectorHTML}</div>
-                    </div>
                 `;
                 container.appendChild(card);
             });
@@ -3788,6 +4326,8 @@ const esc = (str) => {
             let streakAlerts = [];
             let negativeAlerts = [];
             let trophyWinners = [];
+            let achievementWinners = [];
+            const lessonTotals = {stars:0,thumbs:0};
 
             const history = getSavedHistory();
 
@@ -3804,25 +4344,25 @@ const esc = (str) => {
                     }
                 }
 
-                let newStreak = s.baseStreak || 0;
-                if (hasNegative) {
-                    newStreak = 0;
-                } else if (!isAbsent) {
-                    newStreak++;
+                const after=getSessionRewardStats(s);
+                if(after.trophies>(s.baseTrophies||0)){
+                    streakAlerts.push(`${esc(s.name)} has completed 10 good lessons and receives trophy #${after.trophies}! 🏆`);
+                    trophyWinners.push({name:s.name,trophyCount:after.trophies,streak:after.streak});
                 }
 
-                if (newStreak > 0 && newStreak % 10 === 0 && (s.baseStreak || 0) !== newStreak) {
-                    const trophyCount = (s.baseTrophies || 0) + 1;
-                    streakAlerts.push(`${esc(s.name)} has reached a streak of 10 and receives trophy #${trophyCount}! 🏆`);
-                    trophyWinners.push({ name: s.name, trophyCount, streak: newStreak });
-                }
-
+                const before={stars:s.baseStars||0,thumbs:s.baseThumbs||0,trophies:s.baseTrophies||0};
+                lessonTotals.stars += after.stars-before.stars;
+                lessonTotals.thumbs += after.thumbs-before.thumbs;
+                const awards=newlyEarnedAchievements(before,after);
+                if(awards.length)achievementWinners.push({name:s.name,awards});
                 return { name: s.name, checkedIn: s.checkedIn, tags: s.tags };
             });
 
             const lessonRecord = {
                 id: Date.now(),
                 timestamp: now.getTime(),
+                secondChance: true,
+                effortStarsOnly: true,
                 dateOnly: now.toISOString().split('T')[0],
                 className: activeClassName,
                 date: `${dateStr} at ${timeStr}`,
@@ -3842,11 +4382,7 @@ const esc = (str) => {
             }
 
             showOverviewScreen();
-            if (trophyWinners.length > 0) {
-                showTrophyCelebration(trophyWinners, () => showAlertModal('Saved', alertMsg));
-            } else {
-                showAlertModal('Saved', alertMsg);
-            }
+            showTrophyCelebration(trophyWinners, () => showAlertModal('Saved', alertMsg), achievementWinners, lessonTotals);
         }
 
         function confirmDeleteLesson(id) {
@@ -3876,7 +4412,7 @@ const esc = (str) => {
             editingLessonId = lessonId;
             editingStudentsData = JSON.parse(JSON.stringify(lesson.students));
             
-            const historyWithoutEdit = history.filter(l => l.id !== lessonId);
+            const historyWithoutEdit = history.filter(l => l.id !== lessonId && l.timestamp < lesson.timestamp);
 
             editingStudentsData.forEach(s => {
                 const stats = calculateAllTimeStats(historyWithoutEdit, lesson.className, s.name);
@@ -3884,6 +4420,10 @@ const esc = (str) => {
                 s.baseStreak = stats.streak;
                 s.baseTrophies = stats.trophies;
                 s.baseThumbs = stats.thumbs;
+                s.baseWarning=stats.warning;
+                s.baseRecovery=stats.recovery;
+                s.secondChance=lesson.secondChance===true;
+                s.effortStarsOnly=lesson.effortStarsOnly===true;
                 
                 if (!s.tags.includes('absent')) s.checkedIn = true;
             });
@@ -3913,7 +4453,7 @@ const esc = (str) => {
             editingStudentsData.forEach((student, index) => {
                 const isAbsent = student.tags.includes('absent');
                 const card = document.createElement('div');
-                card.className = `student-mgmt-card ${isAbsent ? 'absent-card' : ''}`;
+                card.className = `student-mgmt-card ${isAbsent ? 'absent-card' : ''} ${getSessionRewardStats(student).warning?'sc-warning':''}`;
 
                 card.style.cursor = 'pointer';
                 card.onclick = () => toggleEditCardExpansion(index);
@@ -3930,7 +4470,7 @@ const esc = (str) => {
                 });
 
                 let tagsSelectorHTML = '';
-                availableTags.forEach(tagObj => {
+                availableTags.filter(tag => tag.id !== 'hw_done').forEach(tagObj => {
                     const count = student.tags.filter(t => t === tagObj.id).length;
                     const isActive = count > 0;
                     tagsSelectorHTML += `
@@ -3948,7 +4488,7 @@ const esc = (str) => {
                     <div>
                         <div class="mgmt-header" style="margin-bottom: 0.5rem; border-bottom: none; padding-bottom: 0;">
                             <div style="display: flex; align-items: center; gap: 0.5rem;">
-                                <span class="mgmt-name">${esc(student.name)}${getSessionStarAndStreakDisplay(student)}</span>
+                                <span class="mgmt-name">${esc(student.name)}${getSessionStarAndStreakDisplay(student)}${secondChanceBadge(getSessionRewardStats(student))}</span>
                                 <button class="btn btn-warning btn-sm" style="padding: 0.1rem 0.4rem; font-size: 0.9rem; border-radius: 50%;" onclick="addEditQuickStar(${index}, event)" title="Award an extra star">⭐+</button>
                             </div>
                             <button class="btn btn-secondary btn-sm" onclick="event.stopPropagation(); toggleEditAbsentStatus(${index})">
@@ -4285,7 +4825,25 @@ const esc = (str) => {
                         table { width: 100%; border-collapse: collapse; margin-top: 20px; }
                         th, td { border: 1px solid #ddd; padding: 8px 12px; text-align: left; }
                         th { background-color: #f3f4f6; }
-                    </style>
+                    
+/* Student cards */
+.student-card-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-bottom:1rem;align-items:end}
+.student-card-actions{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:1rem}
+.student-card-picker{overflow:auto;display:flex;flex-direction:column;gap:.7rem;padding-right:4px}
+.student-card-row{display:flex;align-items:center;justify-content:space-between;gap:.8rem;background:linear-gradient(135deg,rgba(59,130,246,.16),rgba(168,85,247,.14));border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:.9rem 1rem;box-shadow:0 14px 30px rgba(0,0,0,.12)}
+.student-card-row label{display:flex;align-items:center;gap:.85rem;cursor:pointer;flex:1;min-width:0}
+.student-card-row input[type="checkbox"]{width:18px;height:18px;accent-color:#fbbf24;flex-shrink:0}
+.student-card-row-main{display:flex;flex-direction:column;gap:.18rem;min-width:0}
+.student-card-row-name{font-weight:800;font-size:1rem;color:#fff;overflow-wrap:anywhere}
+.student-card-row-class{font-size:.82rem;color:#cbd5e1}
+.student-card-row-stats{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:flex-end}
+.student-card-mini-badge{display:inline-flex;align-items:center;gap:.28rem;padding:.3rem .55rem;border-radius:999px;background:rgba(15,23,42,.55);border:1px solid rgba(255,255,255,.12);font-size:.85rem;font-weight:700;color:#fff}
+.student-card-status{font-size:.9rem;color:#fde68a;font-weight:700}
+.student-card-count{font-size:.95rem;color:#cbd5e1;font-weight:700}
+.student-card-empty{padding:1.2rem;border:1px dashed rgba(255,255,255,.25);border-radius:14px;color:#cbd5e1;background:rgba(15,23,42,.25)}
+@media(max-width:700px){.student-card-row{align-items:flex-start;flex-direction:column}.student-card-row-stats{justify-content:flex-start}}
+
+</style>
                 </head>
                 <body>
                     <h1>Period Overview Report</h1>
@@ -4450,21 +5008,29 @@ const esc = (str) => {
     </div>
 
     <!-- QuietQuest runs in an isolated frame; the Check-in class stays exactly as it was. -->
-    <div id="trophy-leaderboard" role="dialog" aria-modal="true" aria-label="Trofeeënklassement" aria-hidden="true">
+    <div id="trophy-leaderboard" role="dialog" aria-modal="true" aria-label="Class Leaderboard" aria-hidden="true">
  <div class="board-panel">
-  <div class="board-head"><div><div style="font-size:12px;letter-spacing:2px;color:#fbbf24;font-weight:800">CHECK-IN · TUSSENSTAND</div><h2>🏆 Trofeeën per klas</h2></div><button class="btn btn-secondary" onclick="closeTrophyLeaderboard()">✕ Sluiten</button></div>
-  <p class="board-note">Vink de klassen aan die je wilt vergelijken. Je keuze wordt automatisch bewaard in deze browser.</p>
+  <div class="board-head"><div><div style="font-size:12px;letter-spacing:2px;color:#fbbf24;font-weight:800">CHECK-IN · LEADERBOARD</div><h2>🏆 Class Leaderboard</h2></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn btn-secondary" onclick="openTrophyLegend()">🏆 Rewards Legend</button><button class="btn btn-secondary" onclick="closeTrophyLeaderboard()">✕ Close</button></div></div>
+  <p class="board-note">Select the classes you want to compare. Your selection is saved in this browser.</p>
   <div id="trophy-selection-status" class="board-note" role="status" aria-live="polite"></div>
   <div id="trophy-class-checks" class="board-select"></div>
-  <div style="display:flex;gap:8px;margin:9px 0 16px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="selectAllTrophyClasses(true)">Alle klassen</button><button class="btn btn-secondary btn-sm" onclick="selectAllTrophyClasses(false)">Geen klassen</button><button class="btn btn-info btn-sm" onclick="toggleTrophySelection()" id="trophy-hide-select">Verberg selectie</button></div>
+  <div style="display:flex;gap:8px;margin:9px 0 16px;flex-wrap:wrap"><button class="btn btn-secondary btn-sm" onclick="selectAllTrophyClasses(true)">All classes</button><button class="btn btn-secondary btn-sm" onclick="selectAllTrophyClasses(false)">No classes</button><button class="btn btn-info btn-sm" onclick="toggleTrophySelection()" id="trophy-hide-select">Hide selection</button></div>
   <div id="trophy-rankings" aria-live="polite"></div>
-  <p class="board-note" style="margin-top:16px">Trofeeën zijn de optelsom van behaalde trofeeën van alle leerlingen in een klas, berekend uit de opgeslagen lesgeschiedenis. Nog niet opgeslagen lessen tellen niet mee. De stand wordt bijgewerkt zodra je dit scherm opent.</p>
+  <p class="board-note" style="margin-top:16px">Classes are ranked by total trophies. Star and thumbs-up totals and the number of students holding each highest achievement are shown below each class. Only saved lessons count.</p>
  </div>
 </div>
 
-    <div id="quietquest-overlay" class="quietquest-overlay" role="dialog" aria-modal="true" aria-label="QuietQuest geluidschallenge" aria-hidden="true">
+    <div class="modal-overlay" id="behaviour-popup" role="dialog" aria-modal="true" aria-labelledby="behaviour-popup-title" aria-hidden="true" onclick="if(event.target===this)closeBehaviourPopup()">
+  <div class="behaviour-popup-card">
+    <div class="behaviour-popup-head"><div><div class="behaviour-popup-eyebrow">Gedragsregistratie</div><h2 id="behaviour-popup-title">Leerling</h2></div><button type="button" class="behaviour-popup-close" onclick="closeBehaviourPopup()" aria-label="Sluiten">✕</button></div>
+    <div id="behaviour-popup-status" class="behaviour-popup-sub"></div>
+    <div id="behaviour-popup-tags" class="behaviour-popup-options"></div>
+    <div class="behaviour-popup-foot"><button type="button" class="btn btn-primary" onclick="closeBehaviourPopup()">✓ Klaar</button></div>
+  </div>
+</div>
+<div id="quietquest-overlay" class="quietquest-overlay" role="dialog" aria-modal="true" aria-label="QuietQuest geluidschallenge" aria-hidden="true">
       <div class="quietquest-window">
-        <div class="quietquest-topbar"><span>🎈 QuietQuest · EngliForce</span><button type="button" class="quietquest-close" id="quietquest-close" onclick="closeQuietQuestPopup()" aria-label="Sluit QuietQuest">✕ Sluiten</button></div>
+        <div class="quietquest-topbar"><span>🎈 QuietQuest · EngliForce</span><button type="button" class="quietquest-close" id="quietquest-close" onclick="closeQuietQuestPopup()" aria-label="Sluit QuietQuest">✕ Close</button></div>
         <iframe id="quietquest-frame" title="QuietQuest geluidschallenge" allow="microphone; fullscreen" allowfullscreen></iframe>
       </div>
     </div>
@@ -4510,5 +5076,63 @@ const esc = (str) => {
       }
     },true);
     </script>
+<div class="modal-overlay" id="class-rewards-modal" role="dialog" aria-modal="true" aria-labelledby="class-rewards-title" aria-hidden="true">
+ <div class="reward-dialog">
+  <div class="reward-head"><h2 id="class-rewards-title">👍 ⭐ Class Rewards</h2><button class="btn btn-secondary btn-sm" type="button" onclick="closeClassRewards()" aria-label="Close Class Rewards">✕</button></div>
+  <p class="reward-sub">Turn on a reward, then select the students who earned it. You can give different rewards to different students in one go.</p>
+  <div class="reward-switches">
+   <label class="reward-switch"><span>👍 Thumbs up</span><input id="reward-switch-thumbs_up" type="checkbox" role="switch" onchange="toggleClassReward('thumbs_up',this.checked)"></label>
+   <label class="reward-switch"><span>⭐ Bonus star</span><input id="reward-switch-bonus_star" type="checkbox" role="switch" onchange="toggleClassReward('bonus_star',this.checked)"></label>
+  </div>
+  <div class="reward-selection-bar"><div id="reward-select-tools" class="flex-actions"></div><span id="reward-roster-count" class="reward-sub"></span></div>
+  <div id="reward-student-list" class="reward-student-list"></div>
+  <div id="reward-status" class="reward-status" role="status" aria-live="polite"></div>
+  <div class="reward-footer"><strong id="reward-summary">No rewards selected</strong><div class="flex-actions"><button class="btn btn-secondary" type="button" onclick="closeClassRewards()">Cancel</button><button id="reward-apply" class="btn btn-success" type="button" onclick="applyClassRewards()" disabled>Give rewards</button></div></div>
+ </div>
+</div>
+
+<script>
+const CLASS_REWARD_TYPES=[{id:'thumbs_up',emoji:'👍',label:'Thumbs up'},{id:'bonus_star',emoji:'⭐',label:'Bonus star'}];
+let classRewardEnabled=new Set(),classRewardSelections=new Map(),classRewardFocus=null;
+function rewardEligible(s){return !!s&&s.checkedIn&&!s.tags.includes('absent');}
+function openClassRewards(){
+ if(!document.getElementById('mgmt-screen').classList.contains('active'))return;
+ const modal=document.getElementById('class-rewards-modal');
+ classRewardFocus=document.activeElement;classRewardEnabled=new Set(['thumbs_up']);
+ classRewardSelections=new Map(CLASS_REWARD_TYPES.map(t=>[t.id,new Set()]));
+ document.getElementById('reward-status').textContent='';
+ modal.classList.add('active');modal.setAttribute('aria-hidden','false');renderClassRewards();document.getElementById('reward-switch-thumbs_up').focus();
+}
+function closeClassRewards(){const modal=document.getElementById('class-rewards-modal');modal.classList.remove('active');modal.setAttribute('aria-hidden','true');classRewardEnabled.clear();classRewardSelections.clear();if(classRewardFocus?.isConnected)classRewardFocus.focus();classRewardFocus=null;}
+function toggleClassReward(id,on){if(on)classRewardEnabled.add(id);else {classRewardEnabled.delete(id);classRewardSelections.get(id)?.clear();}document.getElementById('reward-status').textContent='';renderClassRewards();}
+function selectClassReward(id,index,on){if(!classRewardEnabled.has(id)||!rewardEligible(currentStudentsData[index]))return;const set=classRewardSelections.get(id);if(on)set.add(index);else set.delete(index);document.getElementById('reward-status').textContent='';updateClassRewardSummary();}
+function selectAllClassReward(id,on){if(!classRewardEnabled.has(id))return;const set=classRewardSelections.get(id);set.clear();if(on)currentStudentsData.forEach((s,i)=>{if(rewardEligible(s))set.add(i)});document.getElementById('reward-status').textContent='';renderClassRewards();}
+function toggleClassRewardStudent(index){if(!rewardEligible(currentStudentsData[index])||!classRewardEnabled.size)return;const all=[...classRewardEnabled].every(id=>classRewardSelections.get(id).has(index));for(const id of classRewardEnabled){const set=classRewardSelections.get(id);if(all)set.delete(index);else set.add(index);}document.getElementById('reward-status').textContent='';updateClassRewardSummary();}
+function renderClassRewards(){
+ CLASS_REWARD_TYPES.forEach(t=>{document.getElementById('reward-switch-'+t.id).checked=classRewardEnabled.has(t.id)});
+ const tools=document.getElementById('reward-select-tools');tools.innerHTML='';
+ CLASS_REWARD_TYPES.filter(t=>classRewardEnabled.has(t.id)).forEach(t=>{for(const on of [true,false]){const btn=document.createElement('button');btn.type='button';btn.className='btn btn-secondary btn-sm';btn.textContent=t.emoji+(on?' Select all':' Clear');btn.onclick=()=>selectAllClassReward(t.id,on);tools.append(btn);}});
+ const list=document.getElementById('reward-student-list');list.innerHTML='';
+ document.getElementById('reward-roster-count').textContent=currentStudentsData.filter(rewardEligible).length+' present · '+currentStudentsData.filter(s=>!rewardEligible(s)).length+' absent';
+ currentStudentsData.forEach((s,i)=>{const eligible=rewardEligible(s),card=document.createElement('div');card.className='reward-student'+(eligible?'':' is-absent');card.dataset.index=i;
+ const name=document.createElement('button');name.type='button';name.className='reward-student-name';name.textContent=s.name+(eligible?'':' · Absent');name.disabled=!eligible||!classRewardEnabled.size;name.onclick=()=>toggleClassRewardStudent(i);card.append(name);
+ const cells=document.createElement('div');cells.className='reward-student-cells';
+ CLASS_REWARD_TYPES.filter(t=>classRewardEnabled.has(t.id)).forEach(t=>{const label=document.createElement('label');label.className='reward-cell';const input=document.createElement('input');input.type='checkbox';input.dataset.reward=t.id;input.disabled=!eligible;input.setAttribute('aria-label',t.label+' for '+s.name);input.onchange=()=>selectClassReward(t.id,i,input.checked);const text=document.createElement('span');text.textContent=t.emoji+' '+s.tags.filter(tag=>tag===t.id).length; text.title='Already given this lesson';label.append(input,text);cells.append(label);});card.append(cells);list.append(card);});updateClassRewardSummary();
+}
+function updateClassRewardSummary(){
+ let total=0;const people=new Set();const parts=[];
+ CLASS_REWARD_TYPES.filter(t=>classRewardEnabled.has(t.id)).forEach(t=>{const selected=classRewardSelections.get(t.id);let n=0;selected.forEach(i=>{if(rewardEligible(currentStudentsData[i])){n++;people.add(i);}});total+=n;parts.push(t.emoji+' '+n);});
+ document.querySelectorAll('#reward-student-list .reward-student').forEach(card=>{const i=Number(card.dataset.index);let selected=false;card.querySelectorAll('input[data-reward]').forEach(input=>{input.checked=rewardEligible(currentStudentsData[i])&&classRewardSelections.get(input.dataset.reward).has(i);selected ||= input.checked;});card.classList.toggle('is-selected',selected);});
+ document.getElementById('reward-summary').textContent=total?parts.join('  ·  ')+'  |  '+people.size+' student'+(people.size===1?'':'s'):'No rewards selected';
+ document.getElementById('reward-apply').disabled=!total;
+}
+function applyClassRewards(){
+ if(!document.getElementById('class-rewards-modal').classList.contains('active')||!document.getElementById('mgmt-screen').classList.contains('active'))return;
+ const awarded=[];let total=0;const people=new Set();
+ CLASS_REWARD_TYPES.filter(t=>classRewardEnabled.has(t.id)).forEach(t=>{let count=0;const selected=classRewardSelections.get(t.id);selected.forEach(i=>{const s=currentStudentsData[i];if(rewardEligible(s)){s.tags.push(t.id);count++;people.add(i);}});selected.clear();if(count)awarded.push(t.emoji+' '+count);total+=count;});
+ if(!total)return;renderMgmtGrid();updateClassStarsDisplay();renderClassRewards();document.getElementById('reward-status').textContent='✓ Added '+awarded.join('  ·  ')+' to '+people.size+' student'+(people.size===1?'':'s')+'.';
+}
+document.addEventListener('keydown',e=>{const modal=document.getElementById('class-rewards-modal');if(!modal.classList.contains('active'))return;if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeClassRewards();}else if(e.key==='Tab'){const items=[...modal.querySelectorAll('button:not(:disabled),input:not(:disabled)')].filter(el=>el.offsetParent!==null);if(!items.length)return;if(e.shiftKey&&document.activeElement===items[0]){e.preventDefault();items.at(-1).focus();}else if(!e.shiftKey&&document.activeElement===items.at(-1)){e.preventDefault();items[0].focus();}}},true);
+</script>
 </body>
 </html>
