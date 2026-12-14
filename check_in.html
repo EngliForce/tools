@@ -651,6 +651,13 @@
         .lesson-reward-total.thumbs { border-color:#4ade80; background:linear-gradient(145deg,rgba(74,222,128,.18),rgba(74,222,128,.04)); }
         .lesson-reward-total strong { display:block; font-size:clamp(2rem,5vw,3.8rem); line-height:1.15; font-weight:900; color:#fff; font-variant-numeric:tabular-nums; }
         .lesson-reward-total span { display:block; margin-top:.3rem; font-size:clamp(.85rem,2vw,1.1rem); color:#f8fafc; font-weight:700; }
+        .class-treat-banner[hidden]{display:none!important;}
+        .class-treat-banner{position:relative;z-index:1;margin:.6rem 0 1.15rem;padding:1.15rem .8rem;border:2px solid #fde68a;border-radius:20px;background:radial-gradient(ellipse at top,#71441b 0%,#3b1e54 48%,#172554 100%);box-shadow:0 0 28px #fbbf2438,inset 0 0 24px #fbbf2419;color:#fff;animation:trophy-card-pop .55s ease both;}
+        .class-treat-banner .treat-kicker{font-size:clamp(.8rem,1.8vw,1.1rem);font-weight:850;letter-spacing:.13em;color:#fde68a;text-transform:uppercase;overflow-wrap:anywhere;}
+        .class-treat-banner .treat-heading{font-size:clamp(2rem,5vw,3.8rem);line-height:1.12;font-weight:950;color:#fff2b1;margin:.4rem 0;text-shadow:0 3px 14px #f59e0b66;}
+        .class-treat-banner .treat-message{font-size:clamp(1.05rem,2.7vw,1.65rem);font-weight:850;color:#fff;margin:.4rem 0;}
+        .class-treat-banner .treat-total{font-size:1rem;font-weight:700;color:#e0e7ff;}
+        @media(prefers-reduced-motion:reduce){.class-treat-banner{animation:none;}}
         .trophy-winners-grid:empty { display:none; }
         .trophy-winners-grid { display: grid; gap: 0.85rem; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); margin: 1.1rem 0 0.6rem; }
         .trophy-winner-card { background: linear-gradient(180deg, rgba(255,255,255,.14), rgba(255,255,255,.06)); border: 1px solid rgba(251,191,36,.4); border-radius: 18px; padding: 1rem .8rem; box-shadow: inset 0 1px 0 rgba(255,255,255,.08), 0 10px 24px rgba(0,0,0,.18); animation: trophy-card-pop .6s ease both; }
@@ -1651,6 +1658,12 @@ body > main {flex:1 1 0; height:auto; min-height:0; padding:clamp(5px,.6vh,10px)
                 <div class="trophy-main-icon" aria-hidden="true">🏆</div>
                 <h3 style="font-size: 2rem; margin-bottom: 0.3rem;">Trophy Time!</h3>
                 <p class="trophy-celebration-sub">A new trophy has been earned in this lesson!</p>
+                <section id="class-treat-banner" class="class-treat-banner" hidden aria-live="polite">
+                    <div class="treat-kicker" id="class-treat-name"></div>
+                    <div class="treat-heading">🎉 50 TROPHIES! 🎉</div>
+                    <div class="treat-message">You have earned a class treat! 🍬</div>
+                    <div class="treat-total" id="class-treat-total"></div>
+                </section>
                 <div id="trophy-winners-grid" class="trophy-winners-grid"></div>
                 <div class="lesson-reward-totals" aria-label="Class rewards earned this lesson">
                     <div class="lesson-reward-total stars"><strong>⭐ <span id="lesson-stars-total" style="display:inline;font:inherit;color:inherit;margin:0">0</span></strong><span>Stars earned this lesson</span></div>
@@ -1745,7 +1758,7 @@ const esc = (str) => {
             }
         }
 
-        function showTrophyCelebration(winners, onClose, achievementWinners=[], lessonTotals={stars:0,thumbs:0}) {
+        function showTrophyCelebration(winners, onClose, achievementWinners=[], lessonTotals={stars:0,thumbs:0}, classTreat=null) {
             const modal = document.getElementById('trophy-celebration-modal');
             const grid = document.getElementById('trophy-winners-grid');
             const sub = modal.querySelector('.trophy-celebration-sub');
@@ -1753,21 +1766,25 @@ const esc = (str) => {
             trophyCelebrationCallback = typeof onClose === 'function' ? onClose : null;
             document.getElementById('lesson-stars-total').textContent=lessonTotals.stars;
             document.getElementById('lesson-thumbs-total').textContent=lessonTotals.thumbs;
-            if(winners.length||achievementWinners.length||lessonTotals.stars||lessonTotals.thumbs) buildTrophyConfetti();
+            const treatBanner=document.getElementById('class-treat-banner');
+            treatBanner.hidden=!classTreat;
+            document.getElementById('class-treat-name').textContent=classTreat?`${classTreat.name} — Class goal reached!`:'';
+            document.getElementById('class-treat-total').textContent=classTreat?`🏆 ${classTreat.total} trophies in total — Great teamwork!`:'';
+            if(classTreat||winners.length||achievementWinners.length||lessonTotals.stars||lessonTotals.thumbs) buildTrophyConfetti();
             else document.getElementById('trophy-celebration-burst').innerHTML='';
             const people=new Map(winners.map(w=>[w.name,{...w,awards:[]} ]));
             achievementWinners.forEach(w=>{const current=people.get(w.name)||{name:w.name};people.set(w.name,{...current,awards:w.awards});});
             const hasAwards=achievementWinners.length>0;
-            modal.querySelector('h3').textContent=hasAwards?'Achievement Unlocked!':winners.length?'Trophy Time!':'Lesson Rewards';
-            modal.querySelector('.trophy-main-icon').textContent=winners.length?'🏆':(achievementWinners[0]?.awards[0]?.emoji||(lessonTotals.stars?'⭐':lessonTotals.thumbs?'👍':'📋'));
+            modal.querySelector('h3').textContent=classTreat?'Class Celebration!':hasAwards?'Achievement Unlocked!':winners.length?'Trophy Time!':'Lesson Rewards';
+            modal.querySelector('.trophy-main-icon').textContent=classTreat?'🎊':winners.length?'🏆':(achievementWinners[0]?.awards[0]?.emoji||(lessonTotals.stars?'⭐':lessonTotals.thumbs?'👍':'📋'));
             grid.innerHTML=[...people.values()].map((winner,index)=>`
                 <div class="trophy-winner-card" style="animation-delay:${(index*.08).toFixed(2)}s">
                     <div class="trophy-winner-name">${esc(winner.name)}</div>
                     ${winner.trophyCount?`<div class="trophy-winner-meta">🏆 Trophy #${winner.trophyCount}</div><div class="trophy-winner-streak">Completed ${winner.streak} good lessons</div>`:''}
                     ${(winner.awards||[]).map(a=>`<div class="trophy-winner-meta">${a.emoji} ${esc(a.name)}</div>`).join('')}
                 </div>`).join('');
-            sub.innerText=hasAwards?'New achievements have been unlocked!':(winners.length===1?'A new trophy has been earned in this lesson!':winners.length?`${winners.length} new trophies have been earned in this lesson!`:'Here is what our class earned together today!');
-            note.innerText=(winners.length||hasAwards||lessonTotals.stars||lessonTotals.thumbs)?'Great job! Keep up the good work.':'A new chance to earn rewards next lesson.';
+            sub.innerText=classTreat?'You did it together!':hasAwards?'New achievements have been unlocked!':(winners.length===1?'A new trophy has been earned in this lesson!':winners.length?`${winners.length} new trophies have been earned in this lesson!`:'Here is what our class earned together today!');
+            note.innerText=(classTreat||winners.length||hasAwards||lessonTotals.stars||lessonTotals.thumbs)?'Great job! Keep up the good work.':'A new chance to earn rewards next lesson.';
             modal.classList.add('active');
         }
 
@@ -2005,15 +2022,26 @@ const esc = (str) => {
             return trophySelectedClasses;
         }
         function storeTrophySelection(){try{localStorage.setItem(TROPHY_CLASS_STORAGE,JSON.stringify(getTrophySelection()));}catch(e){}}
+        function classRewardSummary(history,name,roster){
+            const names=[...new Set(String(roster||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
+            const pupils=names.map(student=>({name:student,...calculateAllTimeStats(history,name,student)}));
+            return {score:pupils.reduce((n,p)=>n+p.trophies,0),stars:pupils.reduce((n,p)=>n+p.stars,0),thumbs:pupils.reduce((n,p)=>n+p.thumbs,0),pupils};
+        }
         function classTrophyTotals(){
             const classes=getSavedClasses(),history=getSavedHistory();
             const totals={};
             Object.entries(classes).forEach(([name,roster])=>{
-                const names=[...new Set(String(roster||'').split(/\r?\n/).map(x=>x.trim()).filter(Boolean))];
-                const pupils=names.map(student=>({name:student,...calculateAllTimeStats(history,name,student)}));
-                totals[name]={score:pupils.reduce((n,p)=>n+p.trophies,0),stars:pupils.reduce((n,p)=>n+p.stars,0),thumbs:pupils.reduce((n,p)=>n+p.thumbs,0),pupils};
+                totals[name]=classRewardSummary(history,name,roster);
             });
             return totals;
+        }
+        function getClassTreatMilestone(history,newLesson,roster){
+            const name=newLesson.className;
+            if(history.some(l=>l.className===name&&l.classTreat50===true))return null;
+            const before=classRewardSummary(history,name,roster).score;
+            if(before>=50)return null;
+            const total=classRewardSummary([...history,newLesson],name,roster).score;
+            return total>=50?{name,total}:null;
         }
         function openTrophyLeaderboard(){
             const modal=document.getElementById('trophy-leaderboard');
@@ -4369,6 +4397,8 @@ const esc = (str) => {
                 students: stDataClean
             };
 
+            const classTreat=getClassTreatMilestone(history,lessonRecord,getSavedClasses()[activeClassName]);
+            if(classTreat)lessonRecord.classTreat50=true;
             history.unshift(lessonRecord);
             localStorage.setItem('teacher_lesson_history', JSON.stringify(history));
 
@@ -4382,7 +4412,7 @@ const esc = (str) => {
             }
 
             showOverviewScreen();
-            showTrophyCelebration(trophyWinners, () => showAlertModal('Saved', alertMsg), achievementWinners, lessonTotals);
+            showTrophyCelebration(trophyWinners, () => showAlertModal('Saved', alertMsg), achievementWinners, lessonTotals, classTreat);
         }
 
         function confirmDeleteLesson(id) {
